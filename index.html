@@ -343,7 +343,33 @@
     transition:border-color .18s ease, color .18s ease;
   }
   .skill-pill:hover{border-color:var(--accent); color:var(--accent);}
-  .skills-badges-link{margin-top:28px;}
+  .skills-badges-link{margin-top:0;}
+
+  /* experiência */
+  .exp-list{margin-top:44px; display:flex; flex-direction:column; gap:24px;}
+  .exp-item{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 28px 26px 32px; position:relative;}
+  .exp-item::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent); border-radius:3px 0 0 3px; opacity:.6;}
+  .exp-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 16px; margin-bottom:16px;}
+  .exp-head h3{font-size:17px; font-weight:700;}
+  .exp-dates{font-family:var(--font-mono); font-size:12px; color:var(--text-dim); white-space:nowrap;}
+  .exp-bullets{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .exp-bullets li{font-size:14px; color:var(--text-dim); padding-left:20px; position:relative;}
+  .exp-bullets li::before{content:'›'; position:absolute; left:0; color:var(--accent); font-weight:700;}
+
+  /* badges */
+  .badge-card{margin-top:40px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px;}
+  .badge-card-top{display:flex; align-items:center; gap:16px; margin-bottom:22px;}
+  .badge-medal{width:48px; height:48px; border-radius:12px; background:var(--accent-dim); color:var(--accent); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .badge-medal svg{width:24px; height:24px;}
+  .badge-league{font-family:var(--font-display); font-weight:800; font-size:18px;}
+  .badge-points{font-size:13px; color:var(--text-dim); margin-top:2px;}
+  .badge-pill-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+  .badge-pill{font-size:12px; padding:6px 12px; border-radius:20px; background:var(--surface-2); border:1px solid var(--border); color:var(--text-dim);}
+  @media (max-width:600px){
+    .exp-item{padding:22px 20px 22px 24px;}
+    .exp-dates{white-space:normal;}
+    .badge-card{padding:22px;}
+  }
 
   /* contato */
   .contato-inner{text-align:center; max-width:680px; margin:0 auto;}
@@ -376,6 +402,7 @@
     <nav class="top-nav" id="top-nav">
       <a href="#inicio" class="top-link active" data-i18n="navHome">Início</a>
       <a href="#sobre" class="top-link" data-i18n="navAbout">Sobre</a>
+      <a href="#experiencia" class="top-link" data-i18n="navExperience">Experiência</a>
       <a href="#projetos" class="top-link" data-i18n="navProjects">Projetos</a>
       <a href="#servicos" class="top-link" data-i18n="navServices">Serviços</a>
       <a href="#skills" class="top-link">Skills</a>
@@ -438,6 +465,37 @@
         <div class="stat-card"><div class="num">800+</div><div class="label" data-i18n="statLabel2">colaboradores migrados no Projeto Aurora</div></div>
         <div class="stat-card"><div class="num">3</div><div class="label" data-i18n="statLabel3">certificações Google &amp; LinkedIn Learning</div></div>
         <div class="stat-card"><div class="num">2027</div><div class="label" data-i18n="statLabel4">conclusão do Tecnólogo em Marketing</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="eyebrow" data-i18n="expEyebrow">Trajetória profissional</div>
+    <h2 data-i18n="expTitle">Experiência</h2>
+
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-head">
+          <h3 data-i18n="exp1Role">Analista de Suporte Júnior</h3>
+          <span class="exp-dates" data-i18n="exp1Dates">Grupo Dreamers / Lovely · abr/2025 — atual</span>
+        </div>
+        <ul class="exp-bullets">
+          <li data-i18n="exp1Li1">Suporte técnico N1 e N2 a usuários Windows e macOS: hardware, software, sistema operacional e acessos.</li>
+          <li data-i18n="exp1Li2">Faço parte do <b>Projeto Aurora</b>: migração do ecossistema Microsoft 365 para o Google Workspace Enterprise, apoiando a transição de mais de 800 colaboradores.</li>
+          <li data-i18n="exp1Li3">Junto com a equipe, instalei o NinjaOne nas máquinas de todos os usuários; uso no dia a dia para acesso remoto, instalação de apps e atualização de sistema.</li>
+          <li data-i18n="exp1Li4">Gestão de usuários e dispositivos com Google Workspace, Microsoft Entra ID e Microsoft Intune.</li>
+          <li data-i18n="exp1Li5">Participei da reorganização do rack de rede da sala de TI, padronizando cabeamento e alocação de equipamentos.</li>
+        </ul>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-head">
+          <h3 data-i18n="exp2Role">Assistente Administrativo</h3>
+          <span class="exp-dates" data-i18n="exp2Dates">Grupo Dreamers · jul/2024 — abr/2025</span>
+        </div>
+        <ul class="exp-bullets">
+          <li data-i18n="exp2Li1">Organizei e validei dados de controle de estoque e documentação para múltiplos clientes.</li>
+          <li data-i18n="exp2Li2">Apoiei cadastro de colaboradores e clientes, agendamentos e atendimento, com comunicação direta com áreas internas e clientes.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -562,7 +620,29 @@
         </div>
       </div>
     </div>
-    <a href="https://www.skills.google/public_profiles/90fef5cc-bb9b-4968-ac82-1b6abb909c42" target="_blank" rel="noopener" class="project-link skills-badges-link" data-i18n="skillsBadgesLink">Ver meus selos e certificações no Google Skills →</a>
+    <div class="badge-card reveal">
+      <div class="badge-card-top">
+        <div class="badge-medal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>
+        </div>
+        <div>
+          <div class="badge-league">Google Skills · Diamond League</div>
+          <div class="badge-points" data-i18n="badgePoints">5.014 pontos em selos de Google Workspace, Google Cloud e Gemini</div>
+        </div>
+      </div>
+      <div class="badge-pill-row">
+        <span class="badge-pill">Google Workspace Core Services</span>
+        <span class="badge-pill">Google Workspace User &amp; Resource Management</span>
+        <span class="badge-pill">Managing Change when Moving to Google Cloud</span>
+        <span class="badge-pill">Gemini in Google Workspace</span>
+        <span class="badge-pill">Gemini in Google Workspace Studio</span>
+        <span class="badge-pill">Introduction to the Gemini App</span>
+        <span class="badge-pill">Google UX Design</span>
+        <span class="badge-pill">Foundations of Digital Marketing &amp; E-commerce</span>
+        <span class="badge-pill">Introduction to AI</span>
+      </div>
+      <a href="https://www.skills.google/public_profiles/90fef5cc-bb9b-4968-ac82-1b6abb909c42" target="_blank" rel="noopener" class="project-link skills-badges-link" data-i18n="skillsBadgesLink">Ver meus selos e certificações no Google Skills →</a>
+    </div>
   </section>
 
   <section id="contato">
@@ -671,6 +751,7 @@
     tagline: { en: "Marketing Technology &amp; AI Builder" },
     navHome: { en: "Home" },
     navAbout: { en: "About" },
+    navExperience: { en: "Experience" },
     navProjects: { en: "Projects" },
     navServices: { en: "Services" },
     navContact: { en: "Contact" },
@@ -689,6 +770,21 @@
     statLabel2: { en: "employees migrated in Project Aurora" },
     statLabel3: { en: "Google &amp; LinkedIn Learning certifications" },
     statLabel4: { en: "Marketing degree completion" },
+
+    expEyebrow: { en: "Career" },
+    expTitle: { en: "Experience" },
+    exp1Role: { en: "Jr. IT Support Analyst" },
+    exp1Dates: { en: "Grupo Dreamers / Lovely · Apr 2025 — present" },
+    exp1Li1: { en: "L1 and L2 support for Windows and macOS users: hardware, software, operating system and access issues." },
+    exp1Li2: { en: 'Part of <b>Project Aurora</b>: migrating the Microsoft 365 ecosystem to Google Workspace Enterprise, supporting the transition of 800+ employees.' },
+    exp1Li3: { en: "Together with the team, deployed NinjaOne to every user's machine; I use it daily for remote access, app installs and system updates." },
+    exp1Li4: { en: "User and device management with Google Workspace, Microsoft Entra ID and Microsoft Intune." },
+    exp1Li5: { en: "Helped reorganize the IT room's network rack, standardizing cabling and equipment placement." },
+    exp2Role: { en: "Administrative Assistant" },
+    exp2Dates: { en: "Grupo Dreamers · Jul 2024 — Apr 2025" },
+    exp2Li1: { en: "Organized and validated inventory control data and documentation for multiple clients." },
+    exp2Li2: { en: "Supported employee and client registration, scheduling and service, working directly with internal teams and clients." },
+    badgePoints: { en: "5,014 points in Google Workspace, Google Cloud and Gemini badges" },
 
     projectsEyebrow: { en: "What I've built" },
     projectsTitle: { en: "Projects" },
