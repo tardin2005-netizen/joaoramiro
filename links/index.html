@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>João Tardin — Links</title>
+<style>
+  :root{
+    --royal-deep:#060c2e; --royal-mid:#13246e;
+    --gold:#ffd84d; --gold-light:#fff1b8; --gold-deep:#c8860f;
+    --text:#eef3ff; --muted:#9fb0e0;
+    --purple:#8b5cf6; --spotify:#1DB954; --pix:#39e2a6;
+    --cardline:#2d3f8f;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(255,216,77,.16), transparent 42%),
+      radial-gradient(ellipse at 15% 110%, rgba(139,92,246,.22), transparent 55%),
+      linear-gradient(180deg, var(--royal-mid), var(--royal-deep) 60%);
+    background-color:var(--royal-deep);
+    color:var(--text); min-height:100vh; padding:48px 18px 60px;
+  }
+  #app{max-width:460px;margin:0 auto;}
+  .header{text-align:center;margin-bottom:28px;}
+
+  /* anel RGB girando em volta da foto de perfil */
+  .avatar-wrap{
+    position:relative;width:118px;height:118px;margin:0 auto 16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .avatar-wrap::before,
+  .avatar-wrap::after{
+    content:'';position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,
+      #ff0040,#ff8a00,#ffe600,#2bff88,#00d4ff,#4d7bff,#8b5cf6,#ff00c8,#ff0040);
+    animation:rgbspin 4.5s linear infinite;
+  }
+  .avatar-wrap::after{filter:blur(16px);opacity:.75;}
+  @keyframes rgbspin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){
+    .avatar-wrap::before,.avatar-wrap::after{animation:none;}
+  }
+
+  .avatar{
+    position:relative;z-index:1;
+    width:100px;height:100px;border-radius:50%;
+    background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));
+    border:3px solid var(--royal-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-size:40px;
+  }
+  .name{font-size:22px;font-weight:700;margin:0 0 4px;}
+  .handle{color:var(--muted);font-size:14px;margin:0;}
+  .links{display:flex;flex-direction:column;gap:14px;margin-top:30px;}
+  a.link{
+    display:flex;align-items:center;gap:14px;
+    padding:16px 18px;border-radius:14px;text-decoration:none;color:var(--text);
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--cardline);
+    transition:transform .12s ease, background .12s ease;
+  }
+  a.link:active{transform:scale(.98);}
+  a.link:hover{background:rgba(255,255,255,.08);}
+  .link .icon{font-size:22px;width:28px;text-align:center;flex-shrink:0;}
+  .link .label{font-size:15px;font-weight:600;flex:1;}
+  .link .sub{font-size:12px;color:var(--muted);display:block;font-weight:400;margin-top:2px;}
+  .link.tiktok{border-color:#3a3f55;}
+  .link.spotify{border-color:#145c33;}
+  .link.spotify .icon{color:var(--spotify);}
+  .link.viewer{border-color:var(--gold-deep);background:rgba(255,216,77,.06);}
+  .link.viewer .icon{color:var(--gold);}
+  .link.pix{border-color:#176b52;}
+  .link.pix .icon{color:var(--pix);}
+  .placeholder{opacity:.55;}
+  .placeholder .sub{color:#ff9d9d;}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="header">
+    <!-- troque o 🏆 por <img src="foto.jpg" alt="João Tardin"> quando tiver a foto -->
+    <div class="avatar-wrap"><div class="avatar">🏆</div></div>
+    <p class="name">João Tardin</p>
+    <p class="handle">X1 das Lendas · Clash Royale lives</p>
+  </div>
+
+  <div class="links">
+
+    <!-- Link fixo do visualizador do chaveamento (destaque) -->
+    <a class="link viewer" href="https://x1-das-lendas.vercel.app" target="_blank" rel="noopener">
+      <span class="icon">🏅</span>
+      <span class="label">X1 das Lendas — acompanhar o torneio ao vivo
+        <span class="sub">veja quem está jogando e quem está ganhando agora</span>
+      </span>
+    </a>
+
+    <a class="link spotify" href="https://open.spotify.com/playlist/2ZqGHrW77oZd8pptFOqYKk?si=e5c3b818a60a4bcc" target="_blank" rel="noopener">
+      <span class="icon">🎧</span>
+      <span class="label">Playlist da live
+        <span class="sub">a trilha sonora das nossas lives no Spotify</span>
+      </span>
+    </a>
+
+    <a class="link pix" href="https://livepix.gg/tardin" target="_blank" rel="noopener">
+      <span class="icon">💸</span>
+      <span class="label">Apoiar com Pix
+        <span class="sub">manda seu Pix e aparece na tela da live</span>
+      </span>
+    </a>
+
+    <a class="link" href="https://www.instagram.com/txrdin/" target="_blank" rel="noopener">
+      <span class="icon">📸</span>
+      <span class="label">Instagram
+        <span class="sub">@txrdin</span>
+      </span>
+    </a>
+
+    <a class="link tiktok" href="https://www.tiktok.com/@tardin.co" target="_blank" rel="noopener">
+      <span class="icon">🎵</span>
+      <span class="label">TikTok
+        <span class="sub">@tardin.co · é onde rola a live</span>
+      </span>
+    </a>
+
+  </div>
+
+  <footer>x1-das-lendas.vercel.app</footer>
+</div>
+</body>
+</html>
