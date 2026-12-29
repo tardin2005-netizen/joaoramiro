@@ -1053,6 +1053,61 @@
   .ficha .ver svg{position:absolute; inset:0; margin:auto; width:38px; height:38px; padding:10px; border-radius:50%; background:rgba(10,12,24,.72); color:#fff;}
   .ficha .ver img{transition:transform .25s ease;} @media (hover:hover){.ficha .ver:hover img{transform:scale(1.06);}}
   @media (max-width:640px){.ficha.aberta{grid-template-columns:52px minmax(0,1fr) auto;} .ficha .ver img{display:block; height:96px;}}
+
+  /* o rolar da pagina passeia pelo escritorio */
+  .palco{position:relative; margin-top:28px;}
+  .palco .fluxo.com-escritorio{margin:0 auto;}
+  .com-escritorio .sala3d{aspect-ratio:960/742; background:#070a1c;}
+  .sala3d .capa3d,.sala3d canvas{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1; display:block;} .sala3d canvas{opacity:0; transition:opacity .3s;} .sala3d.pronta canvas{opacity:1;}
+  .com-escritorio .sala3d .mesa,.com-escritorio .sala3d .mesa:nth-child(n),.sala3d .telinha{left:0!important; top:0!important; will-change:transform;}
+  .com-escritorio .sala3d .mesa,.com-escritorio .sala3d .mesa:nth-child(n){opacity:0; transition:opacity .25s ease; pointer-events:none;}
+  .com-escritorio .sala3d .mesa.a-vista{opacity:1;}
+  .com-escritorio .sala3d .mesa .alvo{pointer-events:none;} .com-escritorio .sala3d .mesa.a-vista .alvo{pointer-events:auto;}
+  .com-escritorio .sala3d .mesa .tampo,.com-escritorio .sala3d .mesa.chefe .tampo{position:absolute; top:100%; bottom:auto; left:50%; right:auto; width:auto; height:auto; transform:translate(-50%,2px); padding:3px 9px; border-radius:999px; background:rgba(8,13,46,.86);}
+  .com-escritorio .sala3d .mesa .tampo b{font-size:13px;} .com-escritorio .sala3d .mesa .tampo span{display:none;}
+  .com-escritorio .sala3d .mesa.ativa .tampo{background:#fff;}
+  .com-escritorio .sala3d .mesa em,.com-escritorio .sala3d .mesa.chefe em{top:-30px; left:50%; transform:translateX(-50%);}
+  .palco:not(.livre) .sala3d .mesa em{display:none;}
+  .palco:not(.livre) .sala3d .mesa .tampo b{font-size:17px;} .palco:not(.livre) .sala3d .mesa .tampo{padding:5px 14px; background:#fff;} .palco:not(.livre) .sala3d .mesa .tampo b{color:#0b1348;}
+  .palco:not(.livre) .com-escritorio .sala3d{cursor:default;}
+  .sala3d .telinha{position:absolute; padding:0; border:0; background:none; cursor:pointer; border-radius:3px;}
+  .sala3d .telinha svg{position:absolute; inset:0; margin:auto; width:44%; height:auto; color:#fff; filter:drop-shadow(0 1px 3px rgba(0,0,0,.7)); opacity:0; transition:opacity .2s;}
+  .sala3d .telinha:hover svg,.sala3d .telinha:focus-visible svg,.palco:not(.livre) .telinha svg{opacity:1;} .sala3d .telinha:focus-visible{outline:2px solid #fff;}
+  .ficha:not(.aberta){min-height:58px; align-items:center;} .ficha:not(.aberta) p{font-size:18px!important; color:#f5f5f7!important;}
+  .com-escritorio > div > .quadro{transition:opacity .45s ease, box-shadow .45s ease;}
+  @media (prefers-reduced-motion:no-preference){
+    .palco.viva{height:560vh;}
+    .palco.viva .palco-fixo{position:sticky; top:68px; height:calc(100svh - 68px); display:flex; flex-direction:column; justify-content:center;}
+    .palco.viva .fluxo.com-escritorio{width:min(100%,calc((100svh - 190px) * 2.08));}
+    .palco.viva[data-foco=base] .quadro-saida,.palco.viva[data-foco=sala] .quadro-base,.palco.viva[data-foco=sala] .quadro-saida{opacity:.32;}
+    .palco.viva[data-foco=base] .quadro-base,.palco.viva[data-foco=saida] .quadro-saida{box-shadow:inset 0 0 0 2px #4d7dff;}
+    .palco.viva .folha{animation:none!important;}
+  }
+  @media (max-width:820px){
+    .fluxo.com-escritorio{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px;}
+    .com-escritorio > .seta{display:none;}
+    .com-escritorio > div:nth-child(1){order:1;} .com-escritorio > div:last-child{order:2;} .com-escritorio > div:nth-child(3){order:3; grid-column:1/-1;} .com-escritorio > .ficha{order:4; grid-column:1/-1; margin:0;}
+    .com-escritorio > div > .quadro{height:min(21svh,170px)!important; gap:8px;}
+    .com-escritorio > div > .quadro + p{font-size:13px; margin-top:6px; min-height:2.6em;}
+    .com-escritorio .folha{width:38%; height:auto; aspect-ratio:3/4; font-size:9px; padding:9px 7px;}
+    .com-escritorio .quadro .saida:nth-child(n){width:auto; height:76%; transform:rotate(-3deg); margin:0; position:static;} .com-escritorio .quadro .saida:nth-child(2){transform:rotate(4deg);}
+    .com-escritorio .quadro .folha:nth-child(n){margin:0; position:static; transform:rotate(-4deg);} .com-escritorio .quadro .folha:nth-child(2){transform:rotate(4deg);} .com-escritorio .sala3d .mesa em{display:none;}
+    .com-escritorio .sala3d .mesa .tampo{padding:1px 6px;} .com-escritorio .sala3d .mesa .tampo b{font-size:10px;} .palco:not(.livre) .sala3d .mesa .tampo b{font-size:13px;}
+    .palco.viva .fluxo.com-escritorio{width:100%;}
+    .ficha:not(.aberta){min-height:76px;} .ficha:not(.aberta) p{font-size:16px!important;}
+  }
+  .cena-nome{display:flex; align-items:center; gap:14px; font-size:clamp(24px,2.6vw,34px)!important; color:var(--text)!important;} #logo-t{width:clamp(64px,7vw,96px); height:auto; mix-blend-mode:screen; margin-left:-8px;}
+  .sobre-lead{font-size:clamp(18px,1.7vw,22px); line-height:1.5; color:#d5d5db; max-width:60ch; margin-top:18px; text-wrap:pretty;}
+  /* ferramentas de TI */
+  .grupos{grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px 32px;}
+  .grupo ul,.grupo ul.quatro{grid-template-columns:minmax(0,1fr)!important; gap:20px;}
+  .grupo > span > span{display:block; min-height:2.8em;} .grupo b span{font-size:inherit!important;} .grupo li{display:grid; grid-template-columns:92px minmax(0,1fr); align-items:center; gap:14px; text-align:left!important; font-size:16px!important;} .grupo li img{margin:0 auto!important;} .grupo:not(:first-child) li{grid-template-columns:46px minmax(0,1fr);} .grupo:first-child{min-width:0;}
+  .grupo > span b{display:block; color:var(--text); font-weight:400; font-size:18px;}
+  .frente img.largo{width:auto; max-width:100%; height:34px; margin:6px auto 18px;}
+  .frente img{border-radius:9px;} .frente img[src$=".svg"]{border-radius:0;} .frente img[src*="gptmaker"]{border-radius:9px;}
+  @media (max-width:820px){.frente img.largo{height:24px; margin:8px auto 17px;}}
+  @media (max-width:1000px){.grupos{grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 24px;}}
+  @media (max-width:640px){.grupos{gap:30px 18px;} .grupo li,.grupo:not(:first-child) li{grid-template-columns:36px minmax(0,1fr); gap:10px; font-size:14px!important;} .grupo li img{width:36px; height:36px;} .grupo:first-child li{grid-template-columns:minmax(0,1fr); gap:6px;} .grupo:first-child li img{margin:0!important;} }
 </style>
 </head>
 <body>
@@ -1096,16 +1151,17 @@
   <section id="projetos">
     <div class="cena" id="tardin-studio">
       <h2 class="titulo" data-i18n="projectsTitle">Criando com IA</h2>
-      <h3 class="cena-nome">TARDIN Studio</h3>
+      <h3 class="cena-nome"><video id="logo-t" src="assets/studio/logo-t.mp4" muted playsinline preload="auto" width="96" height="96" aria-hidden="true" tabindex="-1"></video>TARDIN Studio</h3>
       <div class="porque">
         <div><h4 data-i18n="pqTitulo">Por que eu criei</h4><p data-i18n="pq1">Eu produzia conteúdo sozinho e queria falar de investimento com um público jovem, em vídeos curtos e animados.</p></div>
-        <div><h4 data-i18n="fazTitulo">O que ele faz</h4><p data-i18n="faz1">12 agentes de IA pesquisam, escrevem, desenham e editam. Eu dou a direção e aprovo cada peça.</p></div>
+        <div><h4 data-i18n="fazTitulo">O meu papel</h4><p data-i18n="faz1">Aqui eu sou o Marketing Technologist. Defino o posicionamento, a ideia e o roteiro, dirijo cada cena e cada slide e cuido dos detalhes até a peça final. Os 12 agentes de IA executam comigo.</p></div>
       </div>
-      <div class="fluxo com-escritorio reveal">
-        <div><div class="quadro" aria-hidden="true"><div class="folha">PRD<i></i><i></i><i></i><i></i><i></i></div><div class="folha">CLAUDE.md<i></i><i></i><i></i><i></i><i></i></div></div><p data-i18n="fluxo1">Guarda a visão da marca</p></div>
+      <div class="palco"><div class="palco-fixo">
+      <div class="fluxo com-escritorio">
+        <div><div class="quadro quadro-base" aria-hidden="true"><div class="folha">PRD<i></i><i></i><i></i><i></i><i></i></div><div class="folha">CLAUDE.md<i></i><i></i><i></i><i></i><i></i></div></div><p data-i18n="fluxo1">Guarda a visão da marca</p></div>
         <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         <div><div class="escritorio sala3d">
-        <video id="sala3d" src="assets/studio/escritorio-3d.mp4" poster="assets/studio/escritorio-3d.jpg" muted loop playsinline preload="none" width="960" height="742" aria-label="Escritório em 3D do TARDIN Studio, com doze personagens trabalhando nas mesas"></video>
+        <img class="capa3d" src="assets/studio/escritorio-3d.jpg" alt="" width="960" height="742"><canvas id="sala3d" role="img" aria-label="Escritório em 3D do TARDIN Studio, com doze personagens trabalhando nas mesas"></canvas>
         <ol>
           <li class="mesa chefe" style="left:50.0%; top:12.00%; width:19.89%; height:25.38%; --p:20.6%"><em data-i18n="studioC84">Recebi o pedido</em><div class="tampo"><b>Otto</b><span data-i18n="studioC85">Gestão do time</span></div><button type="button" class="alvo" aria-label="Otto" aria-pressed="false"></button></li>
           <li class="mesa" style="left:23.74%; top:30.14%; width:15.41%; height:22.49%; --p:24.4%"><em data-i18n="studioC86">Notícias novas</em><div class="tampo"><b>Vera</b><span data-i18n="studioC87">Notícias</span></div><button type="button" class="alvo" aria-label="Vera" aria-pressed="false"></button></li>
@@ -1120,6 +1176,12 @@
           <li class="mesa" style="left:50.0%; top:68.09%; width:19.33%; height:27.13%; --p:22.2%"><em data-i18n="studioC104">Lendo os números</em><div class="tampo"><b>Clara</b><span data-i18n="studioC105">Resultados</span></div><button type="button" class="alvo" aria-label="Clara" aria-pressed="false"></button></li>
           <li class="mesa" style="left:71.96%; top:68.09%; width:19.33%; height:27.13%; --p:22.2%"><em data-i18n="studioC106">Respostas escritas</em><div class="tampo"><b>Duda</b><span data-i18n="studioC107">Comunidade</span></div><button type="button" class="alvo" aria-label="Duda" aria-pressed="false"></button></li>
         </ol>
+        <button type="button" class="telinha" style="display:none" aria-label="A mesma compra: R$ 100 virou R$ 197" data-video="assets/studio/inflacao.mp4" data-capa="assets/studio/inflacao-capa.jpg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <button type="button" class="telinha" style="display:none" aria-label="Mesmos R$ 200, o dobro no final" data-video="assets/studio/juros-compostos.mp4" data-capa="assets/studio/juros-compostos-capa.jpg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <button type="button" class="telinha" style="display:none" aria-label="Você está na corrida dos ratos e nem percebeu" data-video="assets/studio/endividamento.mp4" data-capa="assets/studio/endividamento-capa.jpg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <button type="button" class="telinha" style="display:none" aria-label="Por que os juros sobem quando os preços sobem?" data-video="assets/studio/economia.mp4" data-capa="assets/studio/economia-capa.jpg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <button type="button" class="telinha" style="display:none" aria-label="Começar a investir é difícil" data-video="assets/studio/investimento.mp4" data-capa="assets/studio/investimento-capa.jpg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+        <button type="button" class="telinha" style="display:none" aria-label="O medo faz você perder dinheiro" data-video="assets/studio/longo-prazo.mp4" data-capa="assets/studio/longo-prazo-capa.jpg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
       </div></div>
         <div class="ficha" aria-live="polite">
           <template><svg viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="34" cy="58" r="20" fill="#f6f7f9"/><circle cx="66" cy="58" r="20" fill="#f6f7f9"/><circle cx="50" cy="44" r="24" fill="#f6f7f9"/><rect x="18" y="56" width="64" height="24" rx="12" fill="#f6f7f9"/><ellipse class="olho" cx="40" cy="58" rx="6" ry="8" fill="#070b14"/><ellipse class="olho" cx="60" cy="58" rx="6" ry="8" fill="#070b14"/></g></svg><div><h4>Otto</h4><small data-i18n="studioC85">Gestão do time</small><p data-i18n="quem_gestor">Recebe o meu pedido, faz as perguntas que faltam e passa cada tarefa para a mesa certa.</p></div></template>
@@ -1136,8 +1198,9 @@
           <template><svg viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="50" cy="40" r="20" fill="#f6f7f9"/><rect x="22" y="58" width="56" height="28" rx="12" fill="#1d92ff"/><ellipse class="olho" cx="42" cy="38" rx="6" ry="8" fill="#070b14"/><ellipse class="olho" cx="58" cy="38" rx="6" ry="8" fill="#070b14"/><path d="M42 28a8 8 0 0 1 16 0" stroke="#1d92ff" stroke-width="2.5" fill="none" stroke-linecap="round"/><g opacity=".7"><rect x="28" y="66" width="12" height="3" rx="1.5" fill="#f6f7f9"/><rect x="45" y="66" width="12" height="3" rx="1.5" fill="#f6f7f9"/></g><circle cx="68" cy="52" r="6" fill="#00eef8"/><circle cx="72" cy="45" r="4" fill="#00eef8"/></g></svg><div><h4>Duda</h4><small data-i18n="studioC107">Comunidade</small><p data-i18n="quem_comunidade">Escreve respostas e comentários. Quem publica sou eu.</p></div></template>
           <p data-i18n="fichaDica">Arraste para girar. Toque em um personagem para ver o que ele faz.</p></div>
         <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-        <div><div class="quadro" aria-hidden="true"><img class="saida" src="assets/studio/post-claude-google.jpg" alt=""><img class="saida" src="assets/studio/inflacao-capa.jpg" alt=""></div><p data-i18n="fluxo3">Produção de carrosséis e vídeos</p></div>
+        <div><div class="quadro quadro-saida" aria-hidden="true"><img class="saida" src="assets/studio/post-claude-google.jpg" alt=""><img class="saida" src="assets/studio/inflacao-capa.jpg" alt=""></div><p data-i18n="fluxo3">Produção de carrosséis e vídeos</p></div>
       </div>
+      </div></div>
     </div>
 
     <div class="cena">
@@ -1190,6 +1253,7 @@
 
   <section id="sobre">
     <h2 class="titulo" data-i18n="aboutTitle">Tecnologia no trabalho. Criação por conta própria.</h2>
+      <p class="sobre-lead" data-i18n="sobreLead">Penso o marketing, entendo o processo criativo e resolvo problemas como quem vem da TI. E olho para tudo com cuidado de UX e UI.</p>
     <div class="lados">
       <div class="lado lado-ti reveal">
         <small data-i18n="ladoTiNome">No Grupo Dreamers</small>
@@ -1201,15 +1265,15 @@
       <div class="lado lado-ia reveal">
         <small data-i18n="ladoIaNome">Por conta própria</small>
         <strong data-i18n="ladoIaTitulo">Da ideia ao post</strong>
-        <p data-i18n="ladoIaTexto">Marcas, produtos e vídeos, criados com IA.</p>
+        <p data-i18n="ladoIaTexto">Posicionamento, ideia, roteiro, direção e corte final.</p>
         <div class="leque" aria-hidden="true"><span class="capa"><img src="assets/studio/juros-compostos-capa.jpg" alt=""></span><span class="capa"><img src="assets/studio/economia-capa.jpg" alt=""></span><span class="capa"><img src="assets/studio/endividamento-capa.jpg" alt=""></span></div>
       </div>
     </div>
     <div class="frentes">
-      <div class="frente reveal"><h3 data-i18n="frIa">Criação com IA</h3><p data-i18n="frIaT">O que eu uso para produzir no Studio.</p><ul><li><img src="assets/studio/logo-claude.svg" alt="" width="46" height="46">Claude</li><li><img src="assets/studio/logo-gemini.svg" alt="" width="46" height="46">Gemini</li><li><img src="assets/studio/logo-elevenlabs.svg" alt="" width="46" height="46">ElevenLabs</li><li><img src="assets/studio/logo-google.svg" alt="" width="46" height="46">Google Flow</li><li><img src="assets/studio/logo-capcut.svg" alt="" width="46" height="46">CapCut</li></ul></div>
-      <div class="frente reveal"><h3 data-i18n="frMkt">Marketing</h3><p data-i18n="frMktT">Estudo no Senac: posicionamento, estratégia e conteúdo digital.</p><ul class="usos"><li><b>Metricool</b><span data-i18n="usoMet">Agendamento das publicações</span></li><li><b>GPT Maker</b><span data-i18n="usoGpt">Automação de respostas</span></li><li><b>AdCreative.ai</b><span data-i18n="usoAd">Criação de anúncios com IA</span></li></ul></div>
-      <div class="frente reveal"><h3 data-i18n="frProd">Produto</h3><p data-i18n="frProdT">Experiência do usuário, interface e protótipos com IA.</p><ul class="dois"><li><img src="assets/studio/logo-vscode.svg" alt="" width="46" height="46">VS Code</li><li><img src="assets/studio/logo-github.svg" alt="" width="46" height="46">GitHub</li><li><img src="assets/studio/logo-figma.svg" alt="" width="46" height="46">Figma</li><li><img src="assets/studio/logo-aistudio.svg" alt="" width="46" height="46">Google AI Studio</li></ul></div>
-      <div class="frente larga reveal"><h3 data-i18n="frTec">Tecnologia</h3><p data-i18n="frTecT">Suporte de TI, o meu dia a dia: contas, acessos e dispositivos.</p><div class="grupos"><div class="grupo"><span>Google</span><ul><li><img src="assets/studio/logo-google-admin.svg" alt="" width="46" height="46">Google Admin</li><li><img src="assets/studio/logo-gemini-enterprise.svg" alt="" width="46" height="46">Gemini Enterprise</li><li><img src="assets/studio/logo-google.svg" alt="" width="46" height="46">Google Workspace</li></ul></div><div class="grupo"><span>Microsoft</span><ul class="quatro"><li><img src="assets/studio/logo-m365-admin.svg" alt="" width="46" height="46">Microsoft 365 Admin</li><li><img src="assets/studio/logo-intune.svg" alt="" width="46" height="46">Intune</li><li><img src="assets/studio/logo-entra.svg" alt="" width="46" height="46">Entra ID</li><li><img src="assets/studio/logo-purview.svg" alt="" width="46" height="46">Purview</li></ul></div><div class="grupo"><span>Apple</span><ul class="um"><li><img src="assets/studio/logo-apple.svg" alt="" width="46" height="46">Apple Business Manager</li></ul></div></div></div>
+      <div class="frente reveal"><h3 data-i18n="frIa">Criação com IA</h3><p data-i18n="frIaT">O que eu uso para produzir no Studio.</p><ul><li><img src="assets/studio/logo-claude.svg" alt="" width="46" height="46">Claude</li><li><img src="assets/studio/logo-gemini.svg" alt="" width="46" height="46">Gemini</li><li><img src="assets/studio/logo-elevenlabs.svg" alt="" width="46" height="46">ElevenLabs</li><li><img src="assets/studio/logo-flow.webp" alt="" width="46" height="46">Google Flow</li><li><img src="assets/studio/logo-capcut.svg" alt="" width="46" height="46">CapCut</li><li><img src="assets/studio/logo-github.svg" alt="" width="46" height="46"><span data-i18n="skGit">Skills do GitHub</span></li></ul></div>
+      <div class="frente reveal"><h3 data-i18n="frMkt">Marketing</h3><p data-i18n="frMktT">Estudo no Senac: posicionamento, estratégia e conteúdo digital.</p><ul><li><img src="assets/studio/logo-metricool.webp" alt="" width="46" height="46">Metricool</li><li><img src="assets/studio/logo-gptmaker.svg" alt="" width="46" height="46">GPT Maker</li><li><img src="assets/studio/logo-adcreative.webp" alt="" width="46" height="46">AdCreative.ai</li></ul></div>
+      <div class="frente reveal"><h3 data-i18n="frProd">Produto</h3><p data-i18n="frProdT">UX, UI e protótipos com IA. Fiz o curso de UX Design do Google.</p><ul class="dois"><li><img src="assets/studio/logo-vscode.svg" alt="" width="46" height="46">VS Code</li><li><img src="assets/studio/logo-github.svg" alt="" width="46" height="46">GitHub</li><li><img src="assets/studio/logo-figma.svg" alt="" width="46" height="46">Figma</li><li><img src="assets/studio/logo-aistudio.svg" alt="" width="46" height="46">Google AI Studio</li></ul></div>
+      <div class="frente larga reveal"><h3 data-i18n="frTec">Tecnologia</h3><p data-i18n="frTecT">Suporte de TI, o meu dia a dia: contas, acessos e dispositivos.</p><div class="grupos"><div class="grupo"><span><b><span data-i18n="tiSup">Suporte</span></b><span data-i18n="tiSupT">Acesso remoto e chamados</span></span><ul><li><img src="assets/studio/logo-ninjaone.webp" alt="" width="46" height="46">NinjaOne</li><li><img class="largo" src="assets/studio/logo-sensr.webp" alt="" width="350" height="125">TIVIT Sensr</li><li><img class="largo" src="assets/studio/logo-requestia.webp" alt="" width="446" height="121">Requestia</li></ul></div><div class="grupo"><span><b>Google</b><span data-i18n="tiGooT">Contas, senhas e dispositivos</span></span><ul><li><img src="assets/studio/logo-google-admin.svg" alt="" width="46" height="46">Google Admin</li><li><img src="assets/studio/logo-gemini-enterprise.svg" alt="" width="46" height="46">Gemini Enterprise</li><li><img src="assets/studio/logo-google.svg" alt="" width="46" height="46">Google Workspace</li></ul></div><div class="grupo"><span><b>Microsoft</b><span data-i18n="tiMicT">Contas, autenticação e dispositivos</span></span><ul class="quatro"><li><img src="assets/studio/logo-m365-admin.svg" alt="" width="46" height="46">Microsoft 365 Admin</li><li><img src="assets/studio/logo-intune.svg" alt="" width="46" height="46">Intune</li><li><img src="assets/studio/logo-entra.svg" alt="" width="46" height="46">Entra ID</li><li><img src="assets/studio/logo-purview.svg" alt="" width="46" height="46">Purview</li></ul></div><div class="grupo"><span><b>Apple</b><span data-i18n="tiAppT">Contas e máquinas da empresa</span></span><ul><li><img src="assets/studio/logo-apple.svg" alt="" width="46" height="46">Apple Business Manager</li></ul></div></div></div>
     </div>
     <div class="sobre-fecho">
       <p class="sobre-fim" data-i18n="aboutNote">Estudo Marketing no Senac e quero juntar os dois lados.</p>
@@ -1223,7 +1287,7 @@
       <li class="reveal">
         <div>
           <h3 data-i18n="exp1Role">Analista de Suporte Júnior</h3>
-          <p data-i18n="exp1Text">Suporte a usuários e apoio na implantação do Google Workspace. Gestão de contas e dispositivos com Google Admin, Microsoft Intune e Apple Business Manager.</p>
+          <p data-i18n="exp1Text">Suporte a usuários e apoio no Projeto Aurora, a migração de mais de 800 pessoas para o Google Workspace. Hoje estamos implantando o NinjaOne em todas as máquinas do grupo, para acessar remotamente, atualizar o sistema operacional e monitorar os dispositivos. A ideia é deixar a TI mais autônoma e o dia a dia mais simples.</p>
         </div>
         <div class="tempo"><div class="quando" data-i18n="exp1When">Abr 2025 até hoje</div><div class="onde">Grupo Dreamers / Lovely</div></div>
       </li>
@@ -1241,7 +1305,7 @@
   <section id="contato">
     <div class="contato-inner">
       <h2 class="titulo" data-i18n="contactTitle">Vamos conversar</h2>
-      <p class="lead" data-i18n="contactLead">Aberto a oportunidades em criação de conteúdo com IA e marketing.</p>
+      <p class="lead" data-i18n="contactLead">Aberto a oportunidades em criação de conteúdo com IA, marketing e tecnologia.</p>
 
       <div class="contact-list">
         <a href="mailto:tardin2005@gmail.com" class="contact-pill">tardin2005@gmail.com</a>
@@ -1391,7 +1455,7 @@
     <div class="behealthy">
       <h3>Behealthy</h3>
       <p data-i18n="beT">Perfil que criei com o meu grupo da faculdade, a partir de um estudo da LIVE!, marca de moda fitness. A ideia: a roupa que sai do treino e vai para o trabalho.</p>
-      <p data-i18n="beV">Os dois vídeos são meus. Estruturei cada cena no Claude e gerei no Gemini, em trechos de 10 segundos.</p>
+      <p data-i18n="beV">Os dois vídeos são meus. Estruturei cada cena no Claude e produzi com Gemini e AdCreative.ai.</p>
       <div class="par"><video src="assets/studio/behealthy-bem-estar.mp4" poster="assets/studio/behealthy-bem-estar.jpg" controls playsinline preload="none" width="848" height="480"></video><video src="assets/studio/behealthy-rotina.mp4" poster="assets/studio/behealthy-rotina.jpg" controls playsinline preload="none" width="720" height="1280"></video></div>
     </div>
     <div class="project-grid">
@@ -1655,54 +1719,119 @@
     }, { threshold: .4 }).observe(quadroTime);
   }
 
-  // escritorio 3D: gira ao arrastar e ao rolar, e abre a ficha de cada personagem
+  // o T da marca se monta quando o nome do Studio entra na tela
+  { const lt = document.getElementById('logo-t'); if(calmo) lt.addEventListener('loadedmetadata', () => { lt.currentTime = Math.max(0, lt.duration - .1); }); else new IntersectionObserver(es => { if(es[es.length - 1].isIntersecting){ if(lt.paused){ lt.currentTime = 0; lt.play().catch(() => {}); } } else lt.pause(); }, { threshold:.9 }).observe(lt); }
+
+  // escritorio 3D ao vivo: rolar a pagina passeia pela sala; no fim da para girar, tocar nos personagens e abrir os videos
+// TARDIN Studio em 3D: desenha a sala ao vivo (WebGL2). A luz ja vem gravada nos vertices.
+window.abrirSala = async (tela, url, capas) => {
+  const gl = tela.getContext('webgl2', { antialias:true, alpha:false, powerPreference:'high-performance' }); if(!gl) throw 'sem webgl2';
+  const r = await fetch(url); if(!r.ok) throw r.status;
+  const buf = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const nh = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, nh))), B = 4 + nh;
+  const prog = (v, f) => { const p = gl.createProgram(); for(const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]){ const o = gl.createShader(t); gl.shaderSource(o, '#version 300 es\nprecision highp float;' + s); gl.compileShader(o); if(!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); gl.attachShader(p, o); } gl.linkProgram(p); return p; };
+  const P = prog('layout(location=0) in vec3 p;layout(location=1) in vec3 c;uniform mat4 m;uniform vec3 lo,e;out vec3 k;void main(){k=c;gl_Position=m*vec4(lo+p*e,1.);}', 'in vec3 k;out vec4 o;void main(){o=vec4(k*1.07,1.);}');
+  const Q = prog('layout(location=0) in vec2 p;uniform mat4 m;uniform vec4 r;uniform float y;out vec2 u;void main(){u=vec2(p.x,1.-p.y);gl_Position=m*vec4(r.x+(p.x-.5)*r.z,y,r.y+(p.y-.5)*r.w,1.);}', 'in vec2 u;uniform sampler2D s;out vec4 o;void main(){o=vec4(texture(s,u).rgb,1.);}');
+  const U = Object.fromEntries(['m', 'lo', 'e'].map(n => [n, gl.getUniformLocation(P, n)])), W = Object.fromEntries(['m', 'r', 'y'].map(n => [n, gl.getUniformLocation(Q, n)]));
+  const cria = (alvo, d) => { const b = gl.createBuffer(); gl.bindBuffer(alvo, b); gl.bufferData(alvo, d, gl.STATIC_DRAW); };
+  const nos = H.nos.map(n => { const o = { pai:n.pai, ni:n.ni, lo:n.lo, e:n.e, tipo:n.u32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, m:new Float32Array(16) };
+    if(n.t !== undefined) o.t = new Float32Array(buf.slice(B + n.t, B + n.t + H.na * 40));
+    if(n.ni){ o.vao = gl.createVertexArray(); gl.bindVertexArray(o.vao); cria(gl.ARRAY_BUFFER, new Uint16Array(buf.slice(B + n.v, B + n.v + n.nv * 8))); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, false, 8, 0);
+      cria(gl.ARRAY_BUFFER, new Uint8Array(buf, B + n.c, n.nv * 4)); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.UNSIGNED_BYTE, true, 4, 0);
+      cria(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(buf, B + n.i, n.ni * (n.u32 ? 4 : 2))); }
+    return o; });
+  const quad = gl.createVertexArray(); gl.bindVertexArray(quad); cria(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1])); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
+  const fotos = H.telas.map(t => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([10, 16, 50, 255]));
+    const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = 256; c.height = 455; c.getContext('2d').drawImage(i, 0, 0, 256, 455); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const a = gl.getExtension('EXT_texture_filter_anisotropic'); if(a) gl.texParameterf(gl.TEXTURE_2D, a.TEXTURE_MAX_ANISOTROPY_EXT, 4); S.sujo = true; }; i.src = capas(t[0]);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); return x; });
+  const vezes = (o, a, b) => { for(let c = 0; c < 4; c++) for(let l = 0; l < 4; l++) o[c * 4 + l] = a[l] * b[c * 4] + a[4 + l] * b[c * 4 + 1] + a[8 + l] * b[c * 4 + 2] + a[12 + l] * b[c * 4 + 3]; return o; };
+  const L = new Float32Array(16), V = new Float32Array(16), J = new Float32Array(16), VP = new Float32Array(16), M = new Float32Array(16);
+  const trs = (t, u) => { const f = u * H.na, i = Math.floor(f) % H.na, j = (i + 1) % H.na, k = f - Math.floor(f), a = i * 10, b = j * 10, v = n => t[a + n] + (t[b + n] - t[a + n]) * k;
+    let s = 1; if(t[a + 3] * t[b + 3] + t[a + 4] * t[b + 4] + t[a + 5] * t[b + 5] + t[a + 6] * t[b + 6] < 0) s = -1; const q = n => t[a + n] + (s * t[b + n] - t[a + n]) * k;
+    let w = q(3), x = q(4), y = q(5), z = q(6); const n = 1 / Math.hypot(w, x, y, z); w *= n; x *= n; y *= n; z *= n; const A = v(7), C = v(8), D = v(9);
+    L[0] = (1 - 2 * (y * y + z * z)) * A; L[1] = 2 * (x * y + z * w) * A; L[2] = 2 * (x * z - y * w) * A; L[3] = 0; L[4] = 2 * (x * y - z * w) * C; L[5] = (1 - 2 * (x * x + z * z)) * C; L[6] = 2 * (y * z + x * w) * C; L[7] = 0;
+    L[8] = 2 * (x * z + y * w) * D; L[9] = 2 * (y * z - x * w) * D; L[10] = (1 - 2 * (x * x + y * y)) * D; L[11] = 0; L[12] = v(0); L[13] = v(1); L[14] = v(2); L[15] = 1; return L; };
+  const FX = 18 / 66; nos[0].m.set([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const S = { sujo:true, gente:H.gente, telas:H.telas,
+    medir(larg){ const d = Math.min(devicePixelRatio || 1, larg < 500 ? 2 : 1.75), w = Math.round(larg * d), h = Math.round(w * 742 / 960); if(tela.width !== w){ tela.width = w; tela.height = h; } },
+    camera(p, a){ let zx = p[0] - a[0], zy = p[1] - a[1], zz = p[2] - a[2], n = 1 / Math.hypot(zx, zy, zz); zx *= n; zy *= n; zz *= n; let xx = -zy, xy = zx; n = 1 / Math.hypot(xx, xy); xx *= n; xy *= n; const yx = -zz * xy, yy = zz * xx, yz = zx * xy - zy * xx;
+      V.set([xx, yx, zx, 0, xy, yy, zy, 0, 0, yz, zz, 0, -(xx * p[0] + xy * p[1]), -(yx * p[0] + yy * p[1] + yz * p[2]), -(zx * p[0] + zy * p[1] + zz * p[2]), 1]);
+      const pe = 1, lo = 140; J.fill(0); J[0] = 1 / FX; J[5] = 960 / 742 / FX; J[10] = (lo + pe) / (pe - lo); J[11] = -1; J[14] = 2 * lo * pe / (pe - lo); vezes(VP, J, V); },
+    ponto(x, y, z){ const w = VP[3] * x + VP[7] * y + VP[11] * z + VP[15]; return [50 + 50 * (VP[0] * x + VP[4] * y + VP[8] * z + VP[12]) / w, 50 - 50 * (VP[1] * x + VP[5] * y + VP[9] * z + VP[13]) / w, w]; },
+    desenhar(u){ gl.viewport(0, 0, tela.width, tela.height); gl.clearColor(.027, .038, .098, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.useProgram(P);
+      for(const n of nos){ if(n.t) vezes(n.m, nos[n.pai < 0 ? 0 : n.pai].m, trs(n.t, u)); if(!n.vao) continue; gl.uniformMatrix4fv(U.m, false, vezes(M, VP, n.m)); gl.uniform3fv(U.lo, n.lo); gl.uniform3fv(U.e, n.e); gl.bindVertexArray(n.vao); gl.drawElements(gl.TRIANGLES, n.ni, n.tipo, 0); }
+      gl.useProgram(Q); gl.bindVertexArray(quad); gl.uniformMatrix4fv(W.m, false, VP); gl.uniform1f(W.y, 3.89); H.telas.forEach((t, i) => { gl.bindTexture(gl.TEXTURE_2D, fotos[i]); gl.uniform4f(W.r, t[1], t[2], t[3], t[4]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }); } };
+  tela.addEventListener('webglcontextlost', e => { e.preventDefault(); S.perdeu = true; });
+  return S;
+};
   (() => {
-    const sala = document.querySelector('.sala3d'), ficha = document.querySelector('.ficha'); if(!sala || !ficha) return;
-    const GIRO = [[[39.8,13.59,19.06,25.27,20.8],[22.66,38.31,15.84,23.05,24.4],[39.83,33.22,14.83,22.43,24.7],[55.92,28.46,13.91,21.85,24.9],[71.03,23.99,13.07,21.29,25.2],[30.5,55.34,17.32,25.03,23.5],[49.18,49.09,16.1,24.33,23.8],[66.56,43.29,15.0,23.65,24.1],[82.79,37.88,14.01,23.0,24.4],[50.67,72.59,18.32,26.95,22.5],[70.32,65.05,16.91,26.13,22.9],[88.5,58.11,15.65,25.35,23.3]],[[40.35,13.42,19.18,25.27,20.7],[22.6,37.82,15.9,23.03,24.4],[39.86,33.01,14.93,22.46,24.7],[56.11,28.51,14.05,21.9,24.9],[71.41,24.27,13.25,21.38,25.1],[29.82,54.92,17.43,25.06,23.4],[48.66,49.03,16.26,24.37,23.8],[66.26,43.52,15.21,23.72,24.1],[82.76,38.37,14.25,23.1,24.4],[49.36,72.52,18.54,27.01,22.4],[69.3,65.38,17.18,26.24,22.8],[87.81,58.75,15.96,25.49,23.2]],[[40.9,13.26,19.28,25.29,20.7],[22.55,37.33,15.94,23.03,24.4],[39.9,32.82,15.03,22.47,24.6],[56.29,28.57,14.19,21.95,24.9],[71.78,24.55,13.42,21.44,25.1],[29.15,54.5,17.52,25.07,23.4],[48.14,48.95,16.41,24.42,23.7],[65.95,43.74,15.4,23.8,24.0],[82.7,38.86,14.49,23.22,24.3],[48.04,72.43,18.73,27.07,22.4],[68.25,65.68,17.43,26.34,22.8],[87.09,59.39,16.26,25.62,23.1]],[[41.45,13.11,19.37,25.29,20.7],[22.51,36.84,15.97,23.01,24.4],[39.95,32.62,15.11,22.5,24.6],[56.47,28.63,14.32,22.0,24.8],[72.14,24.84,13.59,21.53,25.0],[28.49,54.07,17.59,25.07,23.4],[47.62,48.87,16.55,24.45,23.7],[65.64,43.98,15.59,23.87,23.9],[82.63,39.36,14.72,23.32,24.2],[46.72,72.32,18.91,27.13,22.3],[67.19,65.96,17.67,26.43,22.7],[86.35,60.03,16.55,25.75,23.1]],[[42.01,12.97,19.46,25.31,20.7],[22.49,36.36,15.99,22.99,24.3],[40.0,32.43,15.19,22.51,24.6],[56.65,28.69,14.44,22.05,24.8],[72.49,25.14,13.75,21.6,25.0],[27.85,53.63,17.65,25.07,23.4],[47.1,48.78,16.67,24.5,23.7],[65.31,44.2,15.77,23.95,23.9],[82.54,39.86,14.94,23.43,24.2],[45.41,72.18,19.07,27.18,22.3],[66.11,66.23,17.9,26.52,22.6],[85.57,60.65,16.83,25.88,22.9]],[[42.56,12.83,19.54,25.31,20.7],[22.49,35.89,16.01,22.97,24.3],[40.06,32.25,15.26,22.52,24.5],[56.82,28.77,14.56,22.09,24.7],[72.83,25.45,13.91,21.66,24.9],[27.23,53.19,17.7,25.06,23.3],[46.59,48.68,16.78,24.53,23.6],[64.97,44.41,15.94,24.02,23.8],[82.43,40.36,15.15,23.52,24.1],[44.1,72.02,19.21,27.22,22.2],[65.02,66.49,18.11,26.6,22.6],[84.77,61.26,17.1,26.0,22.9]],[[43.13,12.71,19.61,25.32,20.6],[22.5,35.41,16.01,22.96,24.3],[40.12,32.06,15.32,22.53,24.5],[56.99,28.85,14.67,22.13,24.7],[73.16,25.78,14.06,21.74,24.9],[26.63,52.73,17.74,25.06,23.3],[46.08,48.58,16.89,24.56,23.6],[64.62,44.63,16.09,24.07,23.8],[82.3,40.86,15.36,23.62,24.0],[42.8,71.85,19.33,27.25,22.2],[63.92,66.72,18.3,26.68,22.5],[83.94,61.86,17.36,26.12,22.8]],[[43.69,12.6,19.68,25.33,20.6],[22.52,34.94,16.01,22.93,24.3],[40.19,31.87,15.37,22.55,24.5],[57.16,28.93,14.77,22.16,24.6],[73.48,26.1,14.21,21.8,24.8],[26.04,52.28,17.76,25.04,23.3],[45.57,48.47,16.97,24.59,23.6],[64.26,44.84,16.24,24.15,23.8],[82.15,41.37,15.56,23.72,24.0],[41.51,71.65,19.43,27.28,22.2],[62.81,66.94,18.48,26.74,22.5],[83.08,62.46,17.6,26.22,22.7]],[[44.26,12.49,19.73,25.34,20.6],[22.56,34.48,15.99,22.91,24.3],[40.26,31.69,15.41,22.56,24.5],[57.33,29.02,14.87,22.21,24.6],[73.79,26.43,14.35,21.88,24.8],[25.47,51.81,17.76,25.03,23.3],[45.07,48.36,17.05,24.61,23.5],[63.89,45.05,16.38,24.2,23.7],[81.98,41.87,15.75,23.82,23.9],[40.22,71.42,19.51,27.3,22.2],[61.68,67.13,18.64,26.81,22.4],[82.2,63.03,17.83,26.34,22.7]],[[44.82,12.4,19.78,25.36,20.6],[22.61,34.02,15.97,22.87,24.3],[40.34,31.52,15.45,22.55,24.5],[57.49,29.1,14.96,22.25,24.6],[74.09,26.76,14.48,21.95,24.7],[24.92,51.35,17.76,25.0,23.3],[44.56,48.25,17.11,24.61,23.5],[63.51,45.25,16.51,24.26,23.7],[81.79,42.38,15.93,23.9,23.8],[38.94,71.18,19.58,27.31,22.1],[60.54,67.32,18.79,26.87,22.4],[81.28,63.6,18.05,26.44,22.6]],[[45.4,12.31,19.82,25.36,20.6],[22.68,33.57,15.94,22.83,24.3],[40.42,31.35,15.48,22.56,24.5],[57.64,29.2,15.04,22.28,24.6],[74.38,27.11,14.61,22.01,24.7],[24.38,50.87,17.74,24.98,23.3],[44.07,48.12,17.17,24.64,23.5],[63.13,45.46,16.62,24.31,23.7],[81.59,42.88,16.1,24.0,23.8],[37.67,70.91,19.62,27.32,22.1],[59.39,67.47,18.92,26.93,22.3],[80.34,64.15,18.25,26.54,22.5]],[[45.97,12.25,19.86,25.36,20.6],[22.77,33.12,15.9,22.8,24.3],[40.5,31.18,15.5,22.55,24.4],[57.8,29.3,15.11,22.31,24.5],[74.66,27.46,14.73,22.09,24.6],[23.86,50.39,17.7,24.94,23.3],[43.57,47.99,17.21,24.64,23.5],[62.73,45.65,16.73,24.36,23.6],[81.36,43.39,16.27,24.09,23.7],[36.42,70.64,19.65,27.32,22.1],[58.24,67.62,19.03,26.97,22.3],[79.38,64.7,18.44,26.64,22.5]],[[46.54,12.18,19.88,25.36,20.6],[22.87,32.68,15.85,22.76,24.3],[40.6,31.02,15.51,22.55,24.4],[57.94,29.4,15.17,22.35,24.5],[74.92,27.83,14.85,22.14,24.6],[23.37,49.9,17.66,24.91,23.4],[43.08,47.85,17.23,24.66,23.5],[62.33,45.85,16.82,24.41,23.6],[81.11,43.9,16.42,24.17,23.7],[35.17,70.33,19.66,27.31,22.1],[57.08,67.74,19.13,27.01,22.3],[78.39,65.23,18.61,26.73,22.4]],[[47.12,12.12,19.9,25.37,20.6],[22.98,32.23,15.8,22.72,24.3],[40.69,30.87,15.51,22.54,24.4],[58.09,29.52,15.23,22.38,24.5],[75.18,28.19,14.96,22.2,24.5],[22.89,49.43,17.6,24.86,23.4],[42.6,47.72,17.25,24.66,23.5],[61.92,46.04,16.9,24.46,23.6],[80.85,44.41,16.57,24.24,23.6],[33.94,70.0,19.65,27.29,22.1],[55.91,67.85,19.2,27.05,22.2],[77.37,65.74,18.77,26.8,22.4]],[[47.69,12.08,19.92,25.37,20.6],[23.1,31.8,15.73,22.68,24.3],[40.79,30.71,15.51,22.54,24.4],[58.23,29.64,15.28,22.4,24.5],[75.42,28.57,15.06,22.26,24.5],[22.43,48.93,17.53,24.82,23.3],[42.12,47.57,17.25,24.64,23.5],[61.5,46.23,16.97,24.49,23.5],[80.56,44.92,16.7,24.32,23.6],[32.73,69.66,19.62,27.27,22.1],[54.73,67.94,19.26,27.07,22.2],[76.34,66.24,18.92,26.89,22.3]],[[48.27,12.05,19.92,25.37,20.6],[23.24,31.38,15.66,22.64,24.4],[40.9,30.56,15.49,22.52,24.4],[58.37,29.75,15.32,22.43,24.4],[75.65,28.95,15.16,22.33,24.5],[21.98,48.44,17.45,24.77,23.4],[41.65,47.42,17.24,24.64,23.4],[61.07,46.42,17.03,24.51,23.5],[80.26,45.42,16.83,24.41,23.6],[31.53,69.29,19.57,27.25,22.2],[53.55,68.01,19.3,27.09,22.2],[75.28,66.73,19.04,26.95,22.3]],[[48.84,12.02,19.92,25.37,20.6],[23.39,30.96,15.58,22.59,24.4],[41.01,30.41,15.47,22.51,24.4],[58.5,29.87,15.36,22.45,24.4],[75.86,29.34,15.25,22.38,24.4],[21.56,47.94,17.36,24.71,23.4],[41.18,47.26,17.22,24.64,23.4],[60.63,46.6,17.08,24.54,23.5],[79.93,45.93,16.95,24.46,23.5],[30.35,68.9,19.51,27.22,22.1],[52.37,68.05,19.33,27.12,22.2],[74.19,67.2,19.15,27.03,22.3]],[[49.42,12.01,19.91,25.37,20.6],[23.56,30.55,15.5,22.54,24.4],[41.13,30.27,15.44,22.5,24.4],[58.63,30.0,15.39,22.46,24.4],[76.07,29.74,15.33,22.43,24.4],[21.16,47.44,17.26,24.66,23.4],[40.71,47.11,17.19,24.62,23.4],[60.19,46.76,17.12,24.58,23.5],[79.59,46.43,17.05,24.54,23.5],[29.18,68.51,19.42,27.18,22.2],[51.19,68.08,19.34,27.12,22.2],[73.09,67.65,19.25,27.08,22.2]],[[50.0,12.0,19.89,25.38,20.6],[23.74,30.14,15.41,22.49,24.4],[41.25,30.14,15.41,22.49,24.4],[58.75,30.14,15.41,22.49,24.4],[76.26,30.14,15.41,22.49,24.4],[20.78,46.94,17.14,24.59,23.5],[40.26,46.94,17.14,24.59,23.5],[59.74,46.94,17.14,24.59,23.5],[79.22,46.94,17.14,24.59,23.5],[28.04,68.09,19.33,27.13,22.2],[50.0,68.09,19.33,27.13,22.2],[71.96,68.09,19.33,27.13,22.2]],[[50.58,12.01,19.87,25.37,20.6],[23.93,29.74,15.31,22.43,24.4],[41.37,30.0,15.36,22.46,24.4],[58.87,30.27,15.42,22.5,24.4],[76.44,30.55,15.47,22.54,24.4],[20.41,46.43,17.02,24.54,23.5],[39.81,46.76,17.09,24.58,23.5],[59.29,47.11,17.16,24.62,23.4],[78.84,47.44,17.23,24.66,23.4],[26.91,67.65,19.21,27.08,22.2],[48.81,68.08,19.3,27.12,22.2],[70.82,68.51,19.39,27.18,22.2]],[[51.16,12.02,19.84,25.37,20.6],[24.14,29.34,15.2,22.38,24.4],[41.5,29.87,15.31,22.45,24.4],[58.99,30.41,15.42,22.51,24.4],[76.61,30.96,15.53,22.59,24.4],[20.07,45.93,16.89,24.46,23.5],[39.37,46.6,17.02,24.54,23.5],[58.82,47.26,17.16,24.64,23.4],[78.44,47.94,17.3,24.71,23.4],[25.81,67.2,19.08,27.03,22.3],[47.63,68.05,19.25,27.12,22.2],[69.65,68.9,19.43,27.22,22.1]],[[51.73,12.05,19.8,25.37,20.6],[24.35,28.95,15.09,22.33,24.5],[41.63,29.75,15.25,22.43,24.4],[59.1,30.56,15.42,22.52,24.4],[76.76,31.38,15.59,22.64,24.4],[19.74,45.42,16.74,24.41,23.6],[38.93,46.42,16.94,24.51,23.5],[58.35,47.42,17.15,24.64,23.4],[78.02,48.44,17.36,24.77,23.4],[24.72,66.73,18.93,26.95,22.3],[46.45,68.01,19.19,27.09,22.2],[68.47,69.29,19.45,27.25,22.2]],[[52.31,12.08,19.75,25.37,20.6],[24.58,28.57,14.97,22.26,24.5],[41.77,29.64,15.18,22.4,24.5],[59.21,30.71,15.41,22.54,24.4],[76.9,31.8,15.63,22.68,24.3],[19.44,44.92,16.59,24.32,23.6],[38.5,46.23,16.85,24.49,23.5],[57.88,47.57,17.13,24.64,23.5],[77.57,48.93,17.41,24.82,23.3],[23.66,66.24,18.77,26.89,22.3],[45.27,67.94,19.11,27.07,22.2],[67.27,69.66,19.46,27.27,22.1]],[[52.88,12.12,19.7,25.37,20.6],[24.82,28.19,14.84,22.2,24.5],[41.91,29.52,15.11,22.38,24.5],[59.31,30.87,15.39,22.54,24.4],[77.02,32.23,15.67,22.72,24.3],[19.15,44.41,16.42,24.24,23.6],[38.08,46.04,16.75,24.46,23.6],[57.4,47.72,17.09,24.66,23.5],[77.11,49.43,17.45,24.86,23.4],[22.63,65.74,18.59,26.8,22.4],[44.09,67.85,19.01,27.05,22.2],[66.06,70.0,19.45,27.29,22.1]],[[53.46,12.18,19.64,25.36,20.6],[25.08,27.83,14.71,22.14,24.6],[42.06,29.4,15.03,22.35,24.5],[59.4,31.02,15.36,22.55,24.4],[77.13,32.68,15.7,22.76,24.3],[18.89,43.9,16.25,24.17,23.7],[37.67,45.85,16.64,24.41,23.6],[56.92,47.85,17.05,24.66,23.5],[76.63,49.9,17.47,24.91,23.4],[21.61,65.23,18.4,26.73,22.4],[42.92,67.74,18.9,27.01,22.3],[64.83,70.33,19.42,27.31,22.1]],[[54.03,12.25,19.57,25.36,20.6],[25.34,27.46,14.57,22.09,24.6],[42.2,29.3,14.94,22.31,24.5],[59.5,31.18,15.32,22.55,24.4],[77.23,33.12,15.72,22.8,24.3],[18.64,43.39,16.07,24.09,23.7],[37.27,45.65,16.52,24.36,23.6],[56.43,47.99,16.99,24.64,23.5],[76.14,50.39,17.48,24.94,23.3],[20.62,64.7,18.19,26.64,22.5],[41.76,67.62,18.77,26.97,22.3],[63.58,70.64,19.37,27.32,22.1]],[[54.6,12.31,19.5,25.36,20.6],[25.62,27.11,14.43,22.01,24.7],[42.36,29.2,14.85,22.28,24.6],[59.58,31.35,15.28,22.56,24.5],[77.32,33.57,15.73,22.83,24.3],[18.41,42.88,15.88,24.0,23.8],[36.87,45.46,16.39,24.31,23.7],[55.93,48.12,16.92,24.64,23.5],[75.62,50.87,17.48,24.98,23.3],[19.66,64.15,17.97,26.54,22.5],[40.61,67.47,18.62,26.93,22.3],[62.33,70.91,19.31,27.32,22.1]],[[55.18,12.4,19.42,25.36,20.6],[25.91,26.76,14.28,21.95,24.7],[42.51,29.1,14.74,22.25,24.6],[59.66,31.52,15.23,22.55,24.5],[77.39,34.02,15.74,22.87,24.3],[18.21,42.38,15.69,23.9,23.8],[36.49,45.25,16.25,24.26,23.7],[55.44,48.25,16.84,24.61,23.5],[75.08,51.35,17.47,25.0,23.3],[18.72,63.6,17.74,26.44,22.6],[39.46,67.32,18.46,26.87,22.4],[61.06,71.18,19.23,27.31,22.1]],[[55.74,12.49,19.33,25.34,20.6],[26.21,26.43,14.13,21.88,24.8],[42.67,29.02,14.64,22.21,24.6],[59.74,31.69,15.17,22.56,24.5],[77.44,34.48,15.73,22.91,24.3],[18.02,41.87,15.48,23.82,23.9],[36.11,45.05,16.1,24.2,23.7],[54.93,48.36,16.75,24.61,23.5],[74.53,51.81,17.44,25.03,23.3],[17.8,63.03,17.49,26.34,22.7],[38.32,67.13,18.28,26.81,22.4],[59.78,71.42,19.12,27.3,22.2]],[[56.31,12.6,19.24,25.33,20.6],[26.52,26.1,13.97,21.8,24.8],[42.84,28.93,14.52,22.16,24.6],[59.81,31.87,15.1,22.55,24.5],[77.48,34.94,15.72,22.93,24.3],[17.85,41.37,15.27,23.72,24.0],[35.74,44.84,15.94,24.15,23.8],[54.43,48.47,16.65,24.59,23.6],[73.96,52.28,17.41,25.04,23.3],[16.92,62.46,17.23,26.22,22.7],[37.19,66.94,18.09,26.74,22.5],[58.49,71.65,19.0,27.28,22.2]],[[56.87,12.71,19.14,25.32,20.6],[26.84,25.78,13.81,21.74,24.9],[43.01,28.85,14.4,22.13,24.7],[59.88,32.06,15.03,22.53,24.5],[77.5,35.41,15.7,22.96,24.3],[17.7,40.86,15.05,23.62,24.0],[35.38,44.63,15.76,24.07,23.8],[53.92,48.58,16.53,24.56,23.6],[73.37,52.73,17.35,25.06,23.3],[16.06,61.86,16.96,26.12,22.8],[36.08,66.72,17.88,26.68,22.5],[57.2,71.85,18.87,27.25,22.2]],[[57.44,12.83,19.03,25.31,20.7],[27.17,25.45,13.64,21.66,24.9],[43.18,28.77,14.27,22.09,24.7],[59.94,32.25,14.95,22.52,24.5],[77.51,35.89,15.67,22.97,24.3],[17.57,40.36,14.82,23.52,24.1],[35.03,44.41,15.58,24.02,23.8],[53.41,48.68,16.4,24.53,23.6],[72.77,53.19,17.29,25.06,23.3],[15.23,61.26,16.68,26.0,22.9],[34.98,66.49,17.65,26.6,22.6],[55.9,72.02,18.71,27.22,22.2]],[[57.99,12.97,18.91,25.31,20.7],[27.51,25.14,13.46,21.6,25.0],[43.35,28.69,14.13,22.05,24.8],[60.0,32.43,14.85,22.51,24.6],[77.51,36.36,15.63,22.99,24.3],[17.46,39.86,14.59,23.43,24.2],[34.69,44.2,15.39,23.95,23.9],[52.9,48.78,16.27,24.5,23.7],[72.15,53.63,17.21,25.07,23.4],[14.43,60.65,16.39,25.88,22.9],[33.89,66.23,17.42,26.52,22.6],[54.59,72.18,18.54,27.18,22.3]],[[58.55,13.11,18.79,25.29,20.7],[27.86,24.84,13.29,21.53,25.0],[43.53,28.63,13.99,22.0,24.8],[60.05,32.62,14.76,22.5,24.6],[77.49,36.84,15.58,23.01,24.4],[17.37,39.36,14.35,23.32,24.2],[34.36,43.98,15.2,23.87,23.9],[52.38,48.87,16.12,24.45,23.7],[71.51,54.07,17.12,25.07,23.4],[13.65,60.03,16.09,25.75,23.1],[32.81,65.96,17.17,26.43,22.7],[53.28,72.32,18.35,27.13,22.3]],[[59.1,13.26,18.66,25.29,20.7],[28.22,24.55,13.1,21.44,25.1],[43.71,28.57,13.84,21.95,24.9],[60.1,32.82,14.65,22.47,24.6],[77.45,37.33,15.53,23.03,24.4],[17.3,38.86,14.11,23.22,24.3],[34.05,43.74,14.99,23.8,24.0],[51.86,48.95,15.96,24.42,23.7],[70.85,54.5,17.02,25.07,23.4],[12.91,59.39,15.78,25.62,23.1],[31.75,65.68,16.9,26.34,22.8],[51.96,72.43,18.14,27.07,22.4]],[[59.65,13.42,18.53,25.27,20.7],[28.59,24.27,12.92,21.38,25.1],[43.89,28.51,13.69,21.9,24.9],[60.14,33.01,14.54,22.46,24.7],[77.4,37.82,15.46,23.03,24.4],[17.24,38.37,13.86,23.1,24.4],[33.74,43.52,14.78,23.72,24.1],[51.34,49.03,15.78,24.37,23.8],[70.18,54.92,16.9,25.06,23.4],[12.19,58.75,15.47,25.49,23.2],[30.7,65.38,16.63,26.24,22.8],[50.64,72.52,17.92,27.01,22.4]],[[60.2,13.59,18.38,25.27,20.8],[28.97,23.99,12.73,21.29,25.2],[44.08,28.46,13.53,21.85,24.9],[60.17,33.22,14.41,22.43,24.7],[77.34,38.31,15.38,23.05,24.4],[17.21,37.88,13.61,23.0,24.4],[33.44,43.29,14.55,23.65,24.1],[50.82,49.09,15.6,24.33,23.8],[69.5,55.34,16.77,25.03,23.5],[11.5,58.11,15.14,25.35,23.3],[29.68,65.05,16.34,26.13,22.9],[49.33,72.59,17.68,26.95,22.5]]], N = 18, mesas = [...sala.querySelectorAll('.mesa')], filme = document.getElementById('sala3d');
-    const tela = document.createElement('canvas'), ctx = tela.getContext('2d'); tela.width = 960; tela.height = 742; filme.after(tela);
-    const fotos = []; let k = 0, na_tela = false, pediu = false, dono = 'rolagem', anima = 0;
-    const pronto = f => f && f.complete && f.naturalWidth;
-    const pintar = v => {
-      k = Math.max(-N, Math.min(N, v)); const c = Math.round(k), foto = fotos[c + N], virada = Math.abs(k) > .4 && pronto(foto);
-      sala.classList.toggle('virada', !!virada);
-      if(virada) ctx.drawImage(foto, 0, 0, 960, 742);
-      const p = virada ? c : 0;
-      mesas.forEach((m, i) => { const [x, y, w, h, t] = GIRO[p + N][i]; m.style.left = x + '%'; m.style.top = y + '%'; m.style.width = w + '%'; m.style.height = h + '%'; m.style.setProperty('--p', t + '%'); });
-      if(virada || !na_tela || calmo) filme.pause(); else filme.play().catch(() => {});
+    const palco = document.querySelector('.palco'), sala = document.querySelector('.sala3d'), ficha = document.querySelector('.ficha'); if(!palco || !sala || !ficha) return;
+    const PASSOS = [[5, [], "Eu defino o posicionamento da marca no PRD e no CLAUDE.md.", "I set the brand’s positioning in the PRD and CLAUDE.md."], [17, [0], "Eu trago a ideia e a direção. Otto divide o trabalho.", "I bring the idea and the direction. Otto splits the work."], [27, [1, 2], "Vera lê as notícias. Kiko transforma em ideias.", "Vera reads the news. Kiko turns it into ideas."], [37, [3, 4], "Helena monta o calendário. Pedro escreve o roteiro que eu dirijo.", "Helena plans the calendar. Pedro writes the script I direct."], [46, [7, 8], "Edu corta os vídeos. Júlia revisa tudo.", "Edu cuts the videos. Júlia reviews everything."], [55, [5, 6], "Sofia desenha os slides. Thalita narra.", "Sofia designs the slides. Thalita narrates."], [65, [9, 10, 11], "Bento agenda, Clara lê os resultados e Duda escreve as respostas.", "Bento schedules, Clara reads the results and Duda drafts the replies."], [75, [], "Eu acerto cada detalhe, aprovo, e a série vai para a tela.", "I fine-tune every detail, approve, and the series goes on screen."]], tela = document.getElementById('sala3d'), capa = sala.querySelector('.capa3d');
+    const mesas = [...sala.querySelectorAll('.mesa')], telas = [...sala.querySelectorAll('.telinha')], itens = [...ficha.querySelectorAll('template')];
+    const P0 = [0, -48.5, 33], A0 = [0, -7.7, .7];
+    const KEYS = [[0, P0, A0], [.04, P0, A0], [.16, [0, -12.5, 5.6], [0, .4, 1.55]], [.29, [-4.9, -20, 8.4], [-4.75, -4.6, 1.25]], [.41, [4.9, -20, 8.4], [4.75, -4.6, 1.25]], [.52, [4.9, -25.6, 8.6], [4.7, -9.9, 1.25]], [.64, [-4.9, -25.6, 8.6], [-4.7, -9.9, 1.25]], [.75, [0, -36, 10.5], [0, -15.3, 1.3]], [.87, [-6.9, -10.2, 4.9], [-6.9, 3.9, 3]], [.99, P0, A0], [1.01, P0, A0]];
+    const ONDE = [.09, .22, .34, .46, .58, .69, .80, .986];
+    let motor = null, pediu = false, na_tela = false, u = calmo ? 1 : 0, giro = 0, giroAlvo = 0, aberto = -1, passo = -2, raf = 0, antes = 0, lento = 0, fator = 1, tam = [0, 0];
+    if(!calmo) palco.classList.add('viva');
+    const t = (pt, en) => document.documentElement.lang === 'en' ? en : pt, livre = () => u > .985;
+    const lerp = (a, b, q) => a.map((v, i) => v + (b[i] - v) * q);
+    const camera = () => {
+      if(livre()){ const g = giro * Math.PI / 180, x = P0[0] - A0[0], y = P0[1] - A0[1]; return motor.camera([A0[0] + x * Math.cos(g) - y * Math.sin(g), A0[1] + x * Math.sin(g) + y * Math.cos(g), P0[2]], A0); }
+      const i = KEYS.findIndex((k, n) => u <= KEYS[n + 1][0]), a = KEYS[i], b = KEYS[i + 1]; let q = (u - a[0]) / (b[0] - a[0]); q = q * q * (3 - 2 * q); motor.camera(lerp(a[1], b[1], q), lerp(a[2], b[2], q));
     };
-    const carregar = () => { if(pediu) return; pediu = true;
-      for(let d = 1; d <= N; d++) for(const s of [d, -d]) { const f = new Image(); f.src = 'assets/studio/giro-' + String(s + N).padStart(2, '0') + '.webp'; f.onload = rolar; fotos[s + N] = f; } };
-    const rolar = () => {
-      if(dono !== 'rolagem' || calmo || !na_tela) return;
-      const r = sala.getBoundingClientRect(), v = innerHeight, falta = Math.max(0, Math.min(1, (r.top + r.height / 2 - v * .62) / (v * .55)));
-      pintar(-falta * 15);
+    const estado = () => {
+      const solto = livre(), p = solto ? -1 : ONDE.findIndex(x => u <= x);
+      palco.classList.toggle('livre', solto); const foco = solto ? 'saida' : p === 0 ? 'base' : 'sala'; if(palco.dataset.foco !== foco) palco.dataset.foco = foco;
+      if(p !== passo){ passo = p; if(!solto) aberto = -1; if(aberto < 0) frase(); }
     };
-    const voltar = () => { cancelAnimationFrame(anima); const passo = () => { if(Math.abs(k) < .5){ dono = 'rolagem'; pintar(0); return; } pintar(k * .86); anima = requestAnimationFrame(passo); }; anima = requestAnimationFrame(passo); };
-    new IntersectionObserver(es => { if(es[es.length - 1].isIntersecting) carregar(); }, { rootMargin:'900px 0px' }).observe(sala);
-    new IntersectionObserver(es => { na_tela = es[es.length - 1].isIntersecting; if(na_tela) dono === 'rolagem' && !calmo ? rolar() : pintar(k); else filme.pause(); }).observe(sala);
-    let marcado = 0; addEventListener('scroll', () => { if(!marcado) marcado = requestAnimationFrame(() => { marcado = 0; rolar(); }); }, { passive:true });
-    // arrastar para girar
-    let x0 = null, k0 = 0, andou = 0;
-    sala.addEventListener('pointerdown', e => { if(e.button) return; carregar(); x0 = e.clientX; k0 = k; andou = 0; });
-    addEventListener('pointermove', e => { if(x0 === null) return; const d = e.clientX - x0; andou = Math.max(andou, Math.abs(d)); if(andou < 6) return; cancelAnimationFrame(anima); dono = 'mao'; sala.classList.add('girando'); pintar(k0 - d / sala.clientWidth * 44); });
-    const soltar = () => { if(x0 === null) return; x0 = null; sala.classList.remove('girando'); if(dono === 'mao') setTimeout(() => { if(x0 === null) voltar(); }, 900); };
-    addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
-    // ficha
-    const itens = ficha.querySelectorAll('template'), dica = ficha.querySelector('p').outerHTML; let aberto = -1;
+    const etiquetas = () => {
+      const solto = livre(), quem = solto ? null : PASSOS[passo][1], [L, A] = tam;
+      mesas.forEach((el, i) => { const ve = solto || quem.includes(i); let ok = false;
+        if(ve){ const [, x, y, w, k, ang] = motor.gente[i], e = k > 1 ? 1.12 : 1.24, c = Math.cos(ang), s = Math.sin(ang), f = (a, b, z) => motor.ponto(x + (a * c - b * s) * e, y + (a * s + b * c) * e, z * e);
+          const p = f(0, -.6, 0), h = f(0, .4, .6 + 1.8 * k), l = f(-w / 2, -.4, .5), r = f(w / 2, -.4, .5), lg = Math.abs(r[0] - l[0]); ok = p[2] > 1 && p[0] > 4 && p[0] < 96 && p[1] > 6 && p[1] < 96;
+          if(ok){ el.style.width = (lg / 100 * L).toFixed(1) + 'px'; el.style.height = Math.max(1, (p[1] - h[1]) / 100 * A).toFixed(1) + 'px'; el.style.transform = 'translate(' + ((p[0] - lg / 2) / 100 * L).toFixed(1) + 'px,' + (h[1] / 100 * A).toFixed(1) + 'px)'; } }
+        if(el.v !== ok){ el.v = ok; el.classList.toggle('a-vista', ok); } if(!solto && el.classList.contains('ativa')) el.classList.remove('ativa'); });
+      const tv = solto || passo === 7;
+      telas.forEach((el, i) => { let ok = false; if(tv){ const [, x, z, w, h] = motor.telas[i], a = motor.ponto(x - w / 2, 3.89, z + h / 2), b = motor.ponto(x + w / 2, 3.89, z - h / 2); ok = a[2] > 1 && a[0] > -2 && b[0] < 102 && a[1] > -2 && b[1] < 102; if(ok){ el.style.width = ((b[0] - a[0]) / 100 * L).toFixed(1) + 'px'; el.style.height = (Math.abs(b[1] - a[1]) / 100 * A).toFixed(1) + 'px'; el.style.transform = 'translate(' + (a[0] / 100 * L).toFixed(1) + 'px,' + (Math.min(a[1], b[1]) / 100 * A).toFixed(1) + 'px)'; } }
+        if(el.v !== ok){ el.v = ok; el.style.display = ok ? '' : 'none'; } });
+    };
+    const alvo = () => { if(calmo) return 1; const r = palco.getBoundingClientRect(), c = r.height - innerHeight; return Math.max(0, Math.min(1, (c > 0 ? (68 - r.top) / c : 1) / .9)); };
+    const laco = agora => {
+      raf = 0; const dt = Math.min(220, agora - (antes || agora - 16)); antes = agora;
+      const a = alvo(); u += (a - u) * (1 - Math.exp(-dt / 110)); if(Math.abs(a - u) < .0004) u = a;
+      if(!livre()){ giro = giroAlvo = 0; } giro += (giroAlvo - giro) * (1 - Math.exp(-dt / 90));
+      estado();
+      if(motor && !motor.perdeu){ camera(); motor.desenhar(calmo ? 0 : (agora / 4000) % 1); etiquetas();
+        lento = lento * .95 + dt * .05; if(lento > 26 && fator > .72){ fator -= .15; lento = 16; medir(); } }
+      if(na_tela && !(calmo && motor && giro === giroAlvo && !motor.sujo)) raf = requestAnimationFrame(laco); if(motor) motor.sujo = false;
+    };
+    const ligar = () => { if(!raf && na_tela){ antes = 0; raf = requestAnimationFrame(laco); } };
+    const medir = () => { tam = [sala.clientWidth, sala.clientHeight]; if(motor) motor.medir(tam[0] * fator); };
+    function frase(){ ficha.classList.remove('aberta'); const p = document.createElement('p'); p.textContent = passo < 0 ? (motor || !pediu ? t('Arraste para girar. Toque em um personagem ou em uma tela.', 'Drag to look around. Tap a character or a screen.') : '') : t(PASSOS[passo][2], PASSOS[passo][3]); ficha.replaceChildren(...itens, p); delete sala.dataset.fixo; mesas.forEach(m => m.querySelector('.alvo').setAttribute('aria-pressed', false)); }
+    const carregar = async () => { if(pediu) return; pediu = true;
+      try { motor = await abrirSala(tela, 'assets/studio/sala3d.gz', n => 'assets/studio/' + n + '-capa.jpg'); medir(); sala.classList.add('pronta'); ligar(); }
+      catch(e){ motor = null; palco.classList.remove('viva'); u = 1; estado(); frase(); } };
+    new IntersectionObserver(es => { if(es[es.length - 1].isIntersecting) carregar(); }, { rootMargin:'1400px 0px' }).observe(palco);
+    new IntersectionObserver(es => { na_tela = es[es.length - 1].isIntersecting; if(na_tela) ligar(); }).observe(sala);
+    new ResizeObserver(() => { medir(); ligar(); }).observe(sala);
+    // girar com o dedo ou o mouse
+    let x0 = null, g0 = 0, andou = 0;
+    sala.addEventListener('pointerdown', e => { andou = 0; if(e.button || !livre()) return; x0 = e.clientX; g0 = giroAlvo; });
+    addEventListener('pointermove', e => { if(x0 === null) return; const d = e.clientX - x0; andou = Math.max(andou, Math.abs(d)); if(andou < 6) return; sala.classList.add('girando'); giroAlvo = Math.max(-58, Math.min(58, g0 - d / sala.clientWidth * 90)); ligar(); });
+    const soltar = () => { x0 = null; sala.classList.remove('girando'); }; addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
+    const tocarFilme = (src, foto) => { parar(ativo); videoFull.poster = foto; videoFull.src = src; videoFull.muted = false; videoBox.showModal(); videoFull.play().catch(() => {}); };
     const abrir = i => {
       if(andou >= 6) return; aberto = i; sala.dataset.fixo = i; sala.dispatchEvent(new CustomEvent('fixar', { detail:i }));
       mesas.forEach((m, j) => m.querySelector('.alvo').setAttribute('aria-pressed', j === i));
-      const lixo = [...itens]; ficha.replaceChildren(...lixo, itens[i].content.cloneNode(true)); ficha.classList.add('aberta');
-      if(document.documentElement.lang === 'en') ficha.querySelectorAll('.ver').forEach(b => b.setAttribute('aria-label', b.dataset.video ? 'Watch the video' : 'See the carousel'));
-      if(document.documentElement.lang === 'en') ficha.querySelectorAll('[data-i18n]').forEach(e => { const t = translations[e.dataset.i18n]; if(t) e.innerHTML = t.en; });
+      ficha.replaceChildren(...itens, itens[i].content.cloneNode(true)); ficha.classList.add('aberta');
+      if(document.documentElement.lang === 'en'){ ficha.querySelectorAll('[data-i18n]').forEach(e => { const x = translations[e.dataset.i18n]; if(x) e.innerHTML = x.en; }); ficha.querySelectorAll('.ver').forEach(b => b.setAttribute('aria-label', b.dataset.video ? 'Watch the video' : 'See the carousel')); }
     };
     mesas.forEach((m, i) => m.querySelector('.alvo').addEventListener('click', () => abrir(i)));
-    ficha.addEventListener('click', e => {
-      const b = e.target.closest('.ver'); if(!b) return; const foto = b.querySelector('img');
-      if(!b.dataset.video){ lightboxImg.src = foto.src; lightboxImg.alt = b.getAttribute('aria-label'); lightbox.classList.add('open'); return; }
-      parar(ativo); videoFull.poster = foto.src; videoFull.src = b.dataset.video; videoFull.muted = false; videoBox.showModal(); videoFull.play().catch(() => {});
-    });
-    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => { if(aberto >= 0) setTimeout(() => { andou = 0; abrir(aberto); }); }));
+    telas.forEach(b => b.addEventListener('click', () => { if(andou < 6) tocarFilme(b.dataset.video, b.dataset.capa); }));
+    ficha.addEventListener('click', e => { const b = e.target.closest('.ver'); if(!b) return; const foto = b.querySelector('img');
+      if(b.dataset.video) tocarFilme(b.dataset.video, foto.src); else { lightboxImg.src = foto.src; lightboxImg.alt = b.getAttribute('aria-label'); lightbox.classList.add('open'); } });
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(() => { andou = 0; aberto >= 0 ? abrir(aberto) : frase(); })));
+    estado();
   })();
 
 
@@ -1734,6 +1863,7 @@
 
   // ---- i18n (PT-BR / EN) ----
   const translations = {
+    sobreLead: { en: "I think through the marketing, understand the creative process and solve problems like someone who comes from IT. And I look at everything with UX and UI in mind." },
     navHome: { en: "Home" },
     navAbout: { en: "About" },
     navExperience: { en: "Experience" },
@@ -1895,29 +2025,29 @@
     ladoTiTexto: { en: "people moving to Google Workspace, with my support on the IT team." },
     ladoIaNome: { en: "On my own time" },
     ladoIaTitulo: { en: "From idea to post" },
-    ladoIaTexto: { en: "Brands, products and videos, created with AI." },
+    ladoIaTexto: { en: "Positioning, idea, script, direction and final cut." },
     aboutNote: { en: "I study Marketing at Senac and want to bring the two together." },
     exp2Text: { en: "Inventory, documentation, and contact with clients and internal teams." },
     heroSub: { en: "<b>Marketing Technology</b> &amp; <b>Product Builder</b>" },
     outrosVoltar: { en: "← Back to portfolio" },
     outrosTitulo: { en: "Other projects" },
     outrosLink: { en: "Other projects: Behealthy, Tarflow, FormCraft and websites →" },
-    contactLead: { en: "Open to opportunities in AI content creation and marketing." },
+    contactLead: { en: "Open to opportunities in AI content creation, marketing and technology." },
     studioBack: { en: "← Back to portfolio" },
     voltaFim: { en: "← Back to portfolio" },
     pqTitulo: { en: "Why I made it" },
     pq1: { en: "I was producing content on my own and wanted to talk about investing to a young audience, in short animated videos." },
     pq2: { en: "I started producing on my own. To help me create that content, I built TARDIN Studio." },
-    fazTitulo: { en: "What it does" },
-    faz1: { en: "12 AI agents research, write, design and edit. I direct the work and approve every piece." },
+    fazTitulo: { en: "My role" },
+    faz1: { en: "Here I am the marketing technologist. I set the positioning, the idea and the script, direct every scene and slide, and look after the details through to the final piece. The 12 AI agents execute with me." },
     faz2: { en: "A team of 12 agents researches, writes, designs, narrates and edits. I direct and approve. It produces the investing series and the carousels on technology and marketing." },
     frMkt: { en: "Marketing" },
     frTec: { en: "Technology" },
     frProd: { en: "Product" },
-    exp1Text: { en: "User support and help rolling out Google Workspace. Account and device management with Google Admin, Microsoft Intune and Apple Business Manager." },
+    exp1Text: { en: "User support and help on Project Aurora, the migration of more than 800 people to Google Workspace. We are now rolling out NinjaOne on every machine in the group, for remote access, operating system updates and device monitoring. The goal is a more autonomous IT team and a simpler day-to-day." },
     frMktT: { en: "Studying at Senac: positioning, strategy and digital content." },
     frTecT: { en: "IT support, my day-to-day: accounts, access and devices." },
-    frProdT: { en: "User experience, interface and AI prototypes." },
+    frProdT: { en: "UX, UI and AI prototypes. I completed the Google UX Design course." },
     frIa: { en: "Creating with AI" },
     frIaT: { en: "What I use to produce in the Studio." },
     frMetri: { en: "Schedules the Studio’s posts" },
@@ -1938,8 +2068,14 @@
     usoGpt: { en: "Automated replies" },
     usoAd: { en: "AI ad creation" },
     beT: { en: "A profile I created with my college group, based on a study of LIVE!, a Brazilian activewear brand. The idea: clothes that go from the workout straight to work." },
-    beV: { en: "Both videos are mine. I planned each scene in Claude and generated them in Gemini, in 10-second segments." },
-    fcT: { en: "My personal organizer: it keeps chats, designs and documents, with a catalog of AI tools. Built with AI." }
+    beV: { en: "Both videos are mine. I planned each scene in Claude and produced them with Gemini and AdCreative.ai." },
+    fcT: { en: "My personal organizer: it keeps chats, designs and documents, with a catalog of AI tools. Built with AI." },
+    tiSup: { en: "Support" },
+    skGit: { en: "GitHub skills" },
+    tiSupT: { en: "Remote access and tickets" },
+    tiGooT: { en: "Accounts, passwords and devices" },
+    tiMicT: { en: "Accounts, authentication and devices" },
+    tiAppT: { en: "Company accounts and machines" }
   };
 
   const metaDescriptions = {
