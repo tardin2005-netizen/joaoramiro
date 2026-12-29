@@ -1,0 +1,37 @@
+# Lê a pontuação no perfil público do Google Skills e atualiza o número do site.
+name: Pontuação Google Skills
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ler o perfil e guardar o número
+        run: |
+          python3 - <<'PY'
+          import html, json, re, urllib.request
+          url = "https://www.skills.google/public_profiles/90fef5cc-bb9b-4968-ac82-1b6abb909c42"
+          pagina = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "replace")
+          texto = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", pagina)))
+          achado = re.search(r"([\d.,]+)\s*(?:points|pontos)\b", texto, re.I)
+          if not achado:
+              raise SystemExit("Pontuação não encontrada no perfil; o site continua com o último número.")
+          pontos = int(re.sub(r"\D", "", achado[1]))
+          atual = json.load(open("assets/skills.json"))["pontos"]
+          print("perfil:", pontos, "| site:", atual)
+          # a pontuação só sobe; um salto estranho não entra sozinho
+          if atual < pontos < atual * 5:
+              json.dump({"pontos": pontos}, open("assets/skills.json", "w"))
+          PY
+      - name: Salvar se mudou
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Atualiza a pontuação do Google Skills"
+          git push
