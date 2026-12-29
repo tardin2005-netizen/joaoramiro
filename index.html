@@ -1802,7 +1802,7 @@ window.abrirSala = async (tela, url, capas) => {
       if(!livre()){ giro = giroAlvo = 0; } giro += (giroAlvo - giro) * (1 - Math.exp(-dt / 90));
       estado();
       if(motor && !motor.perdeu){ camera(); motor.desenhar(calmo ? 0 : (agora / 4000) % 1); etiquetas();
-        lento = lento * .95 + dt * .05; if(lento > 26 && fator > .72){ fator -= .15; lento = 16; medir(); } }
+        lento = lento * .95 + dt * .05; if(lento > 45 && fator > .72){ fator -= .15; lento = 16; medir(); } }
       if(na_tela && !(calmo && motor && giro === giroAlvo && !motor.sujo)) raf = requestAnimationFrame(laco); if(motor) motor.sujo = false;
     };
     const ligar = () => { if(!raf && na_tela){ antes = 0; raf = requestAnimationFrame(laco); } };
