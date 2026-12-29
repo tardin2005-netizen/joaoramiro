@@ -1029,10 +1029,24 @@
     @keyframes traj{from{border-top-color:transparent; translate:0 24px;}}
   }}
 
-  /* a marca atras da foto: a animacao toca uma vez e fica de fundo */
-  .hero.abertura{position:relative; overflow:hidden; isolation:isolate; background:var(--bg);}
-  .marca-fundo{position:absolute; z-index:-1; left:50%; top:48%; width:min(860px,118vw,122svh); height:auto; transform:translate(-50%,-50%); mix-blend-mode:screen; opacity:.17; pointer-events:none;}
-  @media (prefers-reduced-motion:no-preference){.marca-fundo{animation:marcaFundo 4.6s ease both;} @keyframes marcaFundo{0%,50%{opacity:.42;} 100%{opacity:.17;}}}
+  /* PRD/CLAUDE.md, escritorio e producao: mesma altura */
+  .com-escritorio .quadro p,.com-escritorio > div > p{font-size:15px;}
+  @media (min-width:821px){
+    .fluxo.com-escritorio{grid-template-columns:minmax(0,1.25fr) 24px minmax(0,4.6fr) 24px minmax(0,1.25fr); gap:0; align-items:stretch;}
+    .com-escritorio > div:not(.ficha),.com-escritorio > .seta{grid-row:1; margin-top:0!important; align-self:stretch;}
+    .com-escritorio > .seta{display:block; align-self:center; margin-bottom:0; grid-column:2;} .com-escritorio > .ficha ~ .seta{grid-column:4;}
+    .com-escritorio > div:nth-child(1){grid-column:1;} .com-escritorio > div:nth-child(3){grid-column:3;} .com-escritorio > div:last-child{grid-column:5;}
+    .com-escritorio > .ficha{grid-row:2; grid-column:1/-1; margin-top:16px;}
+    .com-escritorio > div:not(.ficha){position:relative;}
+    .com-escritorio > div > .quadro{height:100%; flex-direction:column; gap:22px; padding:24px 14px 76px; box-sizing:border-box;}
+    .com-escritorio > div > .quadro + p{position:absolute; left:12px; right:12px; bottom:22px; margin:0; text-wrap:balance;}
+    .com-escritorio .folha{width:min(82%,136px); height:auto; aspect-ratio:3/4; font-size:clamp(11px,1.05vw,14px); padding:8% 7%; box-sizing:border-box;}
+    .com-escritorio .folha,.com-escritorio .folha:nth-child(2),.com-escritorio .saida,.com-escritorio .saida:nth-child(2){margin:0; position:static;}
+    .com-escritorio .quadro .folha:nth-child(1){transform:rotate(-4deg);} .com-escritorio .quadro .folha:nth-child(2){transform:rotate(4deg);}
+    .com-escritorio .quadro .saida:nth-child(n){height:auto; transform:rotate(-3deg);} .com-escritorio .saida{width:min(88%,150px);} .com-escritorio .quadro .saida:nth-child(2){width:min(72%,122px); transform:rotate(3deg);}
+  }
+
+  @media (min-width:821px) and (max-width:1150px){.com-escritorio .sala3d .tampo span{display:none;} .com-escritorio > div > .quadro{padding:16px 10px 70px; gap:14px;} .com-escritorio .quadro .saida:nth-child(1){width:74%;} .com-escritorio .quadro .saida:nth-child(2){width:52%;} .com-escritorio > div > .quadro + p{font-size:13px; bottom:12px;}}
   /* exemplo da ficha abre na hora */
   .ficha .ver{position:relative; display:block; padding:0; border:0; background:none; cursor:pointer; border-radius:8px; overflow:hidden;}
   .ficha .ver:focus-visible{outline:3px solid #fff; outline-offset:2px;}
@@ -1064,7 +1078,6 @@
 <main>
 
   <section class="hero abertura" id="inicio">
-    <video class="marca-fundo" id="marca-fundo" src="assets/studio/logo-abertura.mp4" muted playsinline preload="auto" width="900" height="762" aria-hidden="true" tabindex="-1"></video>
     <div class="bolinha">
       <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="100" stroke="#4285f4" stroke-dasharray="20 80" stroke-dashoffset="-2.5" style="animation-delay:0.00s; stroke-width:2.6"/><circle cx="50" cy="50" r="48" pathLength="100" stroke="#ea4335" stroke-dasharray="20 80" stroke-dashoffset="-27.5" style="animation-delay:0.12s; stroke-width:2.6"/><circle cx="50" cy="50" r="48" pathLength="100" stroke="#fbbc04" stroke-dasharray="20 80" stroke-dashoffset="-52.5" style="animation-delay:0.24s; stroke-width:2.6"/><circle cx="50" cy="50" r="48" pathLength="100" stroke="#34a853" stroke-dasharray="20 80" stroke-dashoffset="-77.5" style="animation-delay:0.36s; stroke-width:2.6"/></svg>
       <div class="bolinha-foto"><img src="assets/FOTOOO.png" alt="Foto de João Victor Tardin Ramiro"></div>
@@ -1107,7 +1120,8 @@
           <li class="mesa" style="left:50.0%; top:68.09%; width:19.33%; height:27.13%; --p:22.2%"><em data-i18n="studioC104">Lendo os números</em><div class="tampo"><b>Clara</b><span data-i18n="studioC105">Resultados</span></div><button type="button" class="alvo" aria-label="Clara" aria-pressed="false"></button></li>
           <li class="mesa" style="left:71.96%; top:68.09%; width:19.33%; height:27.13%; --p:22.2%"><em data-i18n="studioC106">Respostas escritas</em><div class="tampo"><b>Duda</b><span data-i18n="studioC107">Comunidade</span></div><button type="button" class="alvo" aria-label="Duda" aria-pressed="false"></button></li>
         </ol>
-      </div><div class="ficha" aria-live="polite">
+      </div></div>
+        <div class="ficha" aria-live="polite">
           <template><svg viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="34" cy="58" r="20" fill="#f6f7f9"/><circle cx="66" cy="58" r="20" fill="#f6f7f9"/><circle cx="50" cy="44" r="24" fill="#f6f7f9"/><rect x="18" y="56" width="64" height="24" rx="12" fill="#f6f7f9"/><ellipse class="olho" cx="40" cy="58" rx="6" ry="8" fill="#070b14"/><ellipse class="olho" cx="60" cy="58" rx="6" ry="8" fill="#070b14"/></g></svg><div><h4>Otto</h4><small data-i18n="studioC85">Gestão do time</small><p data-i18n="quem_gestor">Recebe o meu pedido, faz as perguntas que faltam e passa cada tarefa para a mesa certa.</p></div></template>
           <template><svg viewBox="0 0 100 100" aria-hidden="true"><g><line x1="50" y1="30" x2="50" y2="12" stroke="#6edfff" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="10" r="6" fill="#00eef8"/><path d="M38 14a16 16 0 0 1 24 0" stroke="#00eef8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="50" cy="58" r="28" fill="#1d92ff"/><ellipse class="olho" cx="39" cy="56" rx="6" ry="8" fill="#070b14"/><ellipse class="olho" cx="61" cy="56" rx="6" ry="8" fill="#070b14"/></g></svg><div><h4>Vera</h4><small data-i18n="studioC87">Notícias</small><p data-i18n="quem_radar">Lê as notícias de publicidade, tecnologia e negócios e separa o que vale virar conteúdo.</p></div></template>
           <template><svg viewBox="0 0 100 100" aria-hidden="true"><g><path d="M50 22c18 0 30 13 30 30 0 12-7 19-12 25H32c-5-6-12-13-12-25 0-17 12-30 30-30z" fill="#00eef8"/><rect x="36" y="78" width="28" height="8" rx="4" fill="#6edfff"/><ellipse class="olho" cx="40" cy="54" rx="6" ry="8" fill="#070b14"/><ellipse class="olho" cx="60" cy="54" rx="6" ry="8" fill="#070b14"/></g></svg><div><h4>Kiko</h4><small data-i18n="studioC89">Pauta do dia</small><p data-i18n="quem_ideias">Transforma as notícias do dia em sete ideias, da mais urgente à que pode esperar.</p></div></template>
@@ -1120,7 +1134,7 @@
           <template><svg viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="30" cy="34" r="10" fill="#f6f7f9"/><circle cx="70" cy="34" r="10" fill="#f6f7f9"/><rect x="22" y="32" width="56" height="50" rx="22" fill="#f6f7f9"/><ellipse class="olho" cx="40" cy="58" rx="5" ry="8" fill="#070b14"/><ellipse class="olho" cx="60" cy="58" rx="5" ry="8" fill="#070b14"/></g></svg><div><h4>Bento</h4><small data-i18n="studioC103">Publicação</small><p data-i18n="quem_agenda">Organiza o horário de cada publicação, que sai pelo Metricool.</p></div></template>
           <template><svg viewBox="0 0 100 100" aria-hidden="true"><g><rect x="34" y="16" width="5" height="14" rx="2.5" fill="#00eef8"/><rect x="44" y="10" width="5" height="20" rx="2.5" fill="#00eef8"/><rect x="54" y="14" width="5" height="16" rx="2.5" fill="#00eef8"/><ellipse cx="50" cy="58" rx="28" ry="26" fill="#233dff"/><ellipse class="olho" cx="40" cy="58" rx="5" ry="7" fill="#fff"/><ellipse class="olho" cx="60" cy="58" rx="5" ry="7" fill="#fff"/></g></svg><div><h4>Clara</h4><small data-i18n="studioC105">Resultados</small><p data-i18n="quem_metricas">Lê o desempenho dos posts e mostra o que funcionou melhor.</p></div></template>
           <template><svg viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="50" cy="40" r="20" fill="#f6f7f9"/><rect x="22" y="58" width="56" height="28" rx="12" fill="#1d92ff"/><ellipse class="olho" cx="42" cy="38" rx="6" ry="8" fill="#070b14"/><ellipse class="olho" cx="58" cy="38" rx="6" ry="8" fill="#070b14"/><path d="M42 28a8 8 0 0 1 16 0" stroke="#1d92ff" stroke-width="2.5" fill="none" stroke-linecap="round"/><g opacity=".7"><rect x="28" y="66" width="12" height="3" rx="1.5" fill="#f6f7f9"/><rect x="45" y="66" width="12" height="3" rx="1.5" fill="#f6f7f9"/></g><circle cx="68" cy="52" r="6" fill="#00eef8"/><circle cx="72" cy="45" r="4" fill="#00eef8"/></g></svg><div><h4>Duda</h4><small data-i18n="studioC107">Comunidade</small><p data-i18n="quem_comunidade">Escreve respostas e comentários. Quem publica sou eu.</p></div></template>
-          <p data-i18n="fichaDica">Arraste para girar. Toque em um personagem para ver o que ele faz.</p></div></div>
+          <p data-i18n="fichaDica">Arraste para girar. Toque em um personagem para ver o que ele faz.</p></div>
         <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         <div><div class="quadro" aria-hidden="true"><img class="saida" src="assets/studio/post-claude-google.jpg" alt=""><img class="saida" src="assets/studio/inflacao-capa.jpg" alt=""></div><p data-i18n="fluxo3">Produção de carrosséis e vídeos</p></div>
       </div>
@@ -1640,9 +1654,6 @@
       if(es[es.length - 1].isIntersecting) girar = setInterval(() => { if(!quadroTime.matches(':hover')) apresentar((vez + 1) % pessoas.length); }, 1500);
     }, { threshold: .4 }).observe(quadroTime);
   }
-
-  // logo da abertura: toca uma vez e para no T inteiro
-  { const mf = document.getElementById('marca-fundo'); if(calmo) mf.addEventListener('loadedmetadata', () => { mf.currentTime = Math.max(0, mf.duration - .1); }); else mf.play().catch(() => { mf.currentTime = 3.4; }); }
 
   // escritorio 3D: gira ao arrastar e ao rolar, e abre a ficha de cada personagem
   (() => {
