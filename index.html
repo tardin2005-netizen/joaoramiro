@@ -1301,7 +1301,7 @@
     </div>
 
     <div class="cena" id="por-dentro">
-      <div class="convite"><div class="convite-txt"><h3 class="saiu" data-i18n="dentro">Entenda como eu construí o Studio</h3><p data-i18n="dentroP">Como funciona o estúdio de criação: o time de agentes, o PRD, o CLAUDE.md e a produção. Você escolhe se quer ver.</p><div class="convite-b"><button type="button" class="assistir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="assistir">Assistir ao passeio</span></button><button type="button" class="explorar" data-i18n="explorar">Explorar por conta própria</button></div></div><div class="previa-caixa"><div class="previa" id="previa-escritorio"><button type="button" class="previa-abre"><img src="assets/studio/escritorio-3d.jpg" alt="Escritório em 3D do TARDIN Studio, com doze personagens trabalhando nas mesas" width="960" height="742" decoding="async"><span class="previa-selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><em data-i18n="previaSelo">Entrar no escritório</em></span></button></div><button type="button" class="previa-chave" aria-expanded="true" aria-controls="previa-escritorio">Ocultar visualização</button></div></div>
+      <div class="convite"><div class="convite-txt"><h3 class="saiu" data-i18n="dentro">Entenda como eu construí o Studio</h3><p data-i18n="dentroP">Como funciona o estúdio de criação: o time de agentes, o PRD, o CLAUDE.md e a produção. Entre e olhe de perto, ou assista ao passeio lá dentro.</p></div><div class="previa-caixa"><div class="previa" id="previa-escritorio"><button type="button" class="previa-abre"><img src="assets/studio/escritorio-3d.jpg" alt="Escritório em 3D do TARDIN Studio, com doze personagens trabalhando nas mesas" width="960" height="742" decoding="async"><span class="previa-selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><em data-i18n="previaSelo">Entrar no escritório</em></span></button></div><button type="button" class="previa-chave" aria-expanded="true" aria-controls="previa-escritorio">Ocultar visualização</button></div></div>
       <div class="palco"><div class="palco-fixo">
       <div class="fluxo com-escritorio">
         <div class="guia">
@@ -1870,7 +1870,6 @@
     const abrir = () => { if(cena.classList.contains('aberta')) return; cena.classList.add('aberta'); };
     const fecha = () => { para(); cena.classList.remove('aberta'); convite.scrollIntoView({ block:'center', behavior:'instant' }); };
     toca.addEventListener('click', () => filme ? para() : passeia()); palco.querySelector('.fecha-sala').addEventListener('click', fecha);
-    cena.querySelector('.explorar').addEventListener('click', () => { abrir(); requestAnimationFrame(() => scrollTo({ top:topo() - 20, behavior:'instant' })); });
     // previa do escritorio: visivel por padrao, a pessoa pode ocultar e a escolha fica salva
     const caixa = cena.querySelector('.previa-caixa'), chave = cena.querySelector('.previa-chave');
     if(caixa && chave){
@@ -1886,8 +1885,6 @@
       cena.querySelector('.previa-abre').addEventListener('click', () => { abrir(); requestAnimationFrame(() => scrollTo({ top:topo() - 20, behavior:'instant' })); });
       document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(pinta)));
     }
-    cena.querySelector('.assistir').addEventListener('click', () => { para(); abrir(); scrollTo({ top:topo(), behavior:'instant' });
-      const espera = n => { if(palco.classList.contains('viva')) passeia(); else if(n > 0) setTimeout(() => espera(n - 1), 250); }; setTimeout(() => espera(40), 300); });
     ['wheel', 'touchmove'].forEach(e => addEventListener(e, () => { if(filme) para(); }, { passive:true, capture:true }));
     ['pointerdown', 'keydown'].forEach(e => addEventListener(e, ev => { if(filme && !(ev.target.closest && ev.target.closest('.toca,.fecha-sala'))) para(); }, { passive:true, capture:true }));
     addEventListener('scroll', marca, { passive:true }); marca();
@@ -2065,7 +2062,7 @@ window.abrirSala = async (tela, url, capas) => {
     g3p: { en: "What comes out: carousels and short animated videos. Nothing goes on social without my approval." },
     g3t: { en: "Production" },
     dentro: { en: "Understand how I built the Studio" },
-    dentroP: { en: "How the creation studio works: the agent team, the PRD, the CLAUDE.md and the production. You choose whether to see it." },
+    dentroP: { en: "How the creation studio works: the agent team, the PRD, the CLAUDE.md and the production. Step in and look around, or watch the tour once inside." },
     assistir: { en: "Watch the tour" },
     explorar: { en: "Explore on my own" },
     previaSelo: { en: "Step into the office" },
