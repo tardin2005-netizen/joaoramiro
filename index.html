@@ -1137,6 +1137,32 @@
   .convite{max-width:760px;} .convite h3{font-family:var(--font-display); font-size:clamp(30px,4vw,52px); font-weight:800; line-height:1.08; letter-spacing:-.035em; text-wrap:balance;} .convite p{margin-top:14px; font-size:clamp(17px,1.6vw,20px); line-height:1.5; color:#d5d5db; text-wrap:pretty;} .convite-b{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;}
   .explorar{min-height:48px; padding:0 22px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:none; color:#fff; font:inherit; font-size:17px; font-weight:600; cursor:pointer;} .explorar:hover{background:rgba(255,255,255,.1);} .explorar:focus-visible{outline:2px solid #00eef8; outline-offset:3px;}
   .cena:not(.aberta) .palco{display:none;} .cena.aberta .convite{display:none;}
+  /* previa do escritorio: aparece ja na pagina, com opcao de ocultar */
+  #por-dentro:not(.aberta) .convite{max-width:1200px; display:grid; gap:30px; align-items:center;}
+  .convite-txt{min-width:0;}
+  .previa-caixa{min-width:0;}
+  .previa{overflow:hidden; border-radius:22px; transition:opacity .25s;}
+  .previa-abre{display:block; position:relative; width:100%; padding:0; border:0; border-radius:22px; overflow:hidden; background:#0b1348; cursor:pointer; isolation:isolate;}
+  .previa-abre img{display:block; width:100%; height:auto; aspect-ratio:960/742; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.3,1), filter .3s;}
+  .previa-abre::after{content:""; position:absolute; inset:0; border-radius:22px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); pointer-events:none;}
+  .previa-selo{position:absolute; z-index:2; left:14px; bottom:14px; display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 16px 0 12px; border-radius:999px; background:rgba(11,16,32,.78); color:#fff; font-size:14px; font-weight:600; backdrop-filter:blur(6px); transition:background .2s, color .2s;}
+  .previa-selo svg{width:16px; height:16px; fill:currentColor;} .previa-selo em{font-style:normal;}
+  .previa-abre:hover img,.previa-abre:focus-visible img{transform:scale(1.03);}
+  .previa-abre:hover .previa-selo{background:#fff; color:#0b1020;}
+  .previa-abre:focus-visible{outline:2px solid #00eef8; outline-offset:3px;}
+  .previa-chave{margin-top:12px; padding:6px 2px; border:0; background:none; color:#a9a9b4; font:inherit; font-size:14px; font-weight:600; text-decoration:underline; text-underline-offset:4px; cursor:pointer;}
+  .previa-chave:hover{color:#fff;} .previa-chave:focus-visible{outline:2px solid #00eef8; outline-offset:2px; border-radius:6px;}
+  .previa-caixa.fechada{justify-self:start; width:auto;} .previa-caixa.fechada .previa{display:none;} .previa-caixa.fechada .previa-chave{margin-top:18px;}
+  @media (min-width:1080px){
+    #por-dentro:not(.aberta) .convite{grid-template-columns:minmax(0,440px) minmax(0,1fr); gap:56px; align-items:center;}
+    .previa-caixa{justify-self:end; width:100%;}
+    #por-dentro:not(.aberta) .convite:has(.previa-caixa.fechada){grid-template-columns:minmax(0,760px); gap:0;}
+  }
+  @media (max-width:640px){
+    .previa,.previa-abre,.previa-abre::after{border-radius:16px;}
+    .previa-selo{left:10px; bottom:10px; min-height:36px; font-size:13px;}
+  }
+  @media (prefers-reduced-motion:reduce){ .previa-abre img{transition:none;} .previa-abre:hover img{transform:none;} }
   .cena#por-dentro{min-height:0;} .cena#por-dentro:not(.aberta){padding-top:72px; padding-bottom:72px;}
   .fecha-sala{position:absolute; z-index:7; top:10px; right:10px; display:none; align-items:center; gap:8px; min-height:40px; padding:0 14px 0 10px; border:0; border-radius:999px; background:rgba(11,16,32,.78); color:#fff; font:inherit; font-size:14px; font-weight:600; cursor:pointer; backdrop-filter:blur(6px);} .fecha-sala svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round;} .palco.viva .fecha-sala,.palco.livre .fecha-sala{display:inline-flex;} .fecha-sala:hover{background:#fff; color:#0b1020;} .fecha-sala:focus-visible{outline:2px solid #00eef8; outline-offset:2px;}
   @media (max-width:820px){.fecha-sala span{display:none;} .fecha-sala{padding:0 10px; min-height:38px;}}
@@ -1275,7 +1301,7 @@
     </div>
 
     <div class="cena" id="por-dentro">
-      <div class="convite"><h3 class="saiu" data-i18n="dentro">Entenda como eu construí o Studio</h3><p data-i18n="dentroP">Como funciona o estúdio de criação: o time de agentes, o PRD, o CLAUDE.md e a produção. Você escolhe se quer ver.</p><div class="convite-b"><button type="button" class="assistir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="assistir">Assistir ao passeio</span></button><button type="button" class="explorar" data-i18n="explorar">Explorar por conta própria</button></div></div>
+      <div class="convite"><div class="convite-txt"><h3 class="saiu" data-i18n="dentro">Entenda como eu construí o Studio</h3><p data-i18n="dentroP">Como funciona o estúdio de criação: o time de agentes, o PRD, o CLAUDE.md e a produção. Você escolhe se quer ver.</p><div class="convite-b"><button type="button" class="assistir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="assistir">Assistir ao passeio</span></button><button type="button" class="explorar" data-i18n="explorar">Explorar por conta própria</button></div></div><div class="previa-caixa"><div class="previa" id="previa-escritorio"><button type="button" class="previa-abre"><img src="assets/studio/escritorio-3d.jpg" alt="Escritório em 3D do TARDIN Studio, com doze personagens trabalhando nas mesas" width="960" height="742" decoding="async"><span class="previa-selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><em data-i18n="previaSelo">Entrar no escritório</em></span></button></div><button type="button" class="previa-chave" aria-expanded="true" aria-controls="previa-escritorio">Ocultar visualização</button></div></div>
       <div class="palco"><div class="palco-fixo">
       <div class="fluxo com-escritorio">
         <div class="guia">
@@ -1845,6 +1871,21 @@
     const fecha = () => { para(); cena.classList.remove('aberta'); convite.scrollIntoView({ block:'center', behavior:'instant' }); };
     toca.addEventListener('click', () => filme ? para() : passeia()); palco.querySelector('.fecha-sala').addEventListener('click', fecha);
     cena.querySelector('.explorar').addEventListener('click', () => { abrir(); requestAnimationFrame(() => scrollTo({ top:topo() - 20, behavior:'instant' })); });
+    // previa do escritorio: visivel por padrao, a pessoa pode ocultar e a escolha fica salva
+    const caixa = cena.querySelector('.previa-caixa'), chave = cena.querySelector('.previa-chave');
+    if(caixa && chave){
+      const en = () => document.documentElement.lang === 'en';
+      const pinta = () => { const off = caixa.classList.contains('fechada');
+        chave.textContent = off ? (en() ? 'Show preview' : 'Mostrar visualização') : (en() ? 'Hide preview' : 'Ocultar visualização');
+        chave.setAttribute('aria-expanded', String(!off)); };
+      let salvo = null; try { salvo = localStorage.getItem('studioPrevia'); } catch(e){}
+      if(salvo === 'off') caixa.classList.add('fechada');
+      pinta();
+      chave.addEventListener('click', () => { const off = caixa.classList.toggle('fechada');
+        try { localStorage.setItem('studioPrevia', off ? 'off' : 'on'); } catch(e){} pinta(); });
+      cena.querySelector('.previa-abre').addEventListener('click', () => { abrir(); requestAnimationFrame(() => scrollTo({ top:topo() - 20, behavior:'instant' })); });
+      document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setTimeout(pinta)));
+    }
     cena.querySelector('.assistir').addEventListener('click', () => { para(); abrir(); scrollTo({ top:topo(), behavior:'instant' });
       const espera = n => { if(palco.classList.contains('viva')) passeia(); else if(n > 0) setTimeout(() => espera(n - 1), 250); }; setTimeout(() => espera(40), 300); });
     ['wheel', 'touchmove'].forEach(e => addEventListener(e, () => { if(filme) para(); }, { passive:true, capture:true }));
@@ -2027,6 +2068,7 @@ window.abrirSala = async (tela, url, capas) => {
     dentroP: { en: "How the creation studio works: the agent team, the PRD, the CLAUDE.md and the production. You choose whether to see it." },
     assistir: { en: "Watch the tour" },
     explorar: { en: "Explore on my own" },
+    previaSelo: { en: "Step into the office" },
     fechar: { en: "Close the tour" },
     tiMaT: { en: "Microsoft and Apple" },
     tiMaP: { en: "Accounts, authentication and company machines." },
